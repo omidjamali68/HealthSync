@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Outer Glow / Background Circle -->
+    <path
+        android:pathData="M60,10 C32.39,10 10,32.39 10,60 C10,87.61 32.39,110 60,110 C87.61,110 110,87.61 110,60 C110,32.39 87.61,10 60,10 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="10"
+                android:startY="10"
+                android:endX="110"
+                android:endY="110"
+                android:type="linear">
+                <item android:color="#FF0288D1" android:offset="0.0" />
+                <item android:color="#FF00796B" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- White Medical Cross / Pulse Emblem -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,32 H68 V52 H88 V68 H68 V88 H52 V68 H32 V52 H52 Z" />
+
+    <!-- ECG Pulse Line over Cross -->
+    <path
+        android:strokeColor="#FF00796B"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M24,60 H42 L48,46 L56,74 L64,52 L70,64 L76,60 H96" />
+</vector>

@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Glowing Background Circle -->
+    <path
+        android:pathData="M100,20 C55.82,20 20,55.82 20,100 C20,144.18 55.82,180 100,180 C144.18,180 180,144.18 180,100 C180,55.82 144.18,20 100,20 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="20"
+                android:startY="20"
+                android:endX="180"
+                android:endY="180"
+                android:type="linear">
+                <item android:color="#FFE8EAF6" android:offset="0.0" />
+                <item android:color="#FFC5CAE9" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Brain / AI Circuit Nodes -->
+    <path
+        android:strokeColor="#FF3F51B5"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M60,100 C60,75 80,60 100,60 C120,60 140,75 140,100 C140,125 120,140 100,140 C80,140 60,125 60,100 Z" />
+
+    <!-- Sparkles -->
+    <path
+        android:fillColor="#FF7986CB"
+        android:pathData="M100,40 L104,52 L116,56 L104,60 L100,72 L96,60 L84,56 L96,52 Z M150,80 L152,88 L160,90 L152,92 L150,100 L148,92 L140,90 L148,88 Z" />
+</vector>

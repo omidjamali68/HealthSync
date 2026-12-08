@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Cloud Shield Base -->
+    <path
+        android:pathData="M100,20 L160,50 V100 C160,140 100,180 100,180 C100,180 40,140 40,100 V50 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="40"
+                android:startY="20"
+                android:endX="160"
+                android:endY="180"
+                android:type="linear">
+                <item android:color="#FFE0F7FA" android:offset="0.0" />
+                <item android:color="#FF80DEEA" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Lock Icon -->
+    <path
+        android:fillColor="#FF00838F"
+        android:pathData="M80,95 V80 C80,68.95 88.95,60 100,60 C111.05,60 120,68.95 120,80 V95 H125 V135 H75 V95 Z M92,80 V95 H108 V80 C108,75.58 104.42,72 100,72 C95.58,72 92,75.58 92,80 Z" />
+</vector>

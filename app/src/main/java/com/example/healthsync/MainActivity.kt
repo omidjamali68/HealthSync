@@ -64,7 +64,7 @@ class MainActivity : AppCompatActivity() {
 
                         LaunchedEffect(isLoggedIn) {
                             if (!isLoggedIn) {
-                                navController.navigate(Routes.AUTH) {
+                                navController.navigate(Routes.ONBOARDING) {
                                     popUpTo(0) { inclusive = true }
                                 }
                             }
@@ -73,7 +73,7 @@ class MainActivity : AppCompatActivity() {
                         val startDestination = if (isLoggedIn) {
                             Routes.DASHBOARD
                         } else {
-                            Routes.AUTH
+                            Routes.ONBOARDING
                         }
                         NavGraph(navController = navController, startDestination = startDestination)
                     }

@@ -3,10 +3,20 @@
     <string name="teb_data">طب دیتا</string>
 
     <!-- Onboarding -->
-    <string name="welcome_title">به طب‌دیتا لایف خوش آمدید</string>
-    <string name="welcome_desc">طب‌دیتا لایف داده‌های ضربان قلب و گام‌های شما را از Android Health Connect خوانده و به‌صورت امن در سرور پیکربندی شده شما بارگذاری می‌کند.</string>
+    <string name="welcome_title">به طب‌دیتا خوش آمدید</string>
+    <string name="welcome_desc">سامانه هوشمند پایش و پرونده سلامت همراه شما</string>
     <string name="onboarding_points">• داده‌ها فقط به مقصد تعیین شده توسط شما ارسال می‌شوند.\n• توکن API شما در فضای ذخیره‌سازی رمزگذاری شده نگهداری می‌شود.\n• همگام‌سازی در پس‌زمینه و در بازه‌های زمانی انتخابی شما انجام می‌شود.</string>
     <string name="get_started">شروع کنید</string>
+    <string name="login_or_register">ورود / ثبت نام</string>
+
+    <string name="slide_1_title">پایش هوشمند سلامت</string>
+    <string name="slide_1_desc">نظارت مستقیم و خودکار بر ضربان قلب، گام‌ها، فشار خون و اکسیژن</string>
+    <string name="slide_2_title">مدیریت پرونده‌های پزشکی</string>
+    <string name="slide_2_desc">ثبت و دسترسی سریع به آزمایش‌ها، نسخه‌ها و مدارک درمانی</string>
+    <string name="slide_3_title">تحلیل هوشمند AI</string>
+    <string name="slide_3_desc">پردازش هوشمند اطلاعات پزشکی و ارائه گزارش‌های دقیق سلامت</string>
+    <string name="slide_4_title">همگام‌سازی امن اطلاعات</string>
+    <string name="slide_4_desc">رمزنگاری پیشرفته داده‌ها و اتصال به هلث کانکت بدون اتلاف وقت</string>
 
     <!-- Auth -->
     <string name="login_title">ورود به اپلیکیشن</string>

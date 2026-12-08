@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Card Base -->
+    <path
+        android:pathData="M20,30 C20,18.95 28.95,10 40,10 H160 C171.05,10 180,18.95 180,30 V170 C180,181.05 171.05,190 160,190 H40 C28.95,190 20,181.05 20,170 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="20"
+                android:startY="10"
+                android:endX="180"
+                android:endY="190"
+                android:type="linear">
+                <item android:color="#FFE0F2FE" android:offset="0.0" />
+                <item android:color="#FFB2EBF2" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Heart Symbol -->
+    <path
+        android:fillColor="#FFE53935"
+        android:pathData="M100,125 C100,125 140,95 140,70 C140,55 125,45 110,55 C100,63 100,63 100,63 C100,63 100,63 90,55 C75,45 60,55 60,70 C60,95 100,125 100,125 Z" />
+
+    <!-- Pulse Line -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M35,145 H65 L78,115 L92,165 L108,130 L120,150 H165" />
+</vector>

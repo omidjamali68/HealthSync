@@ -1,0 +1,44 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Document Card Base -->
+    <path
+        android:pathData="M30,20 H130 L170,60 V180 H30 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="30"
+                android:startY="20"
+                android:endX="170"
+                android:endY="180"
+                android:type="linear">
+                <item android:color="#FFE1F5FE" android:offset="0.0" />
+                <item android:color="#FFB2DFDB" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Fold Corner -->
+    <path
+        android:fillColor="#FF80CBC4"
+        android:pathData="M130,20 V60 H170 Z" />
+
+    <!-- Medical Stethoscope / Clipboard Lines -->
+    <path
+        android:fillColor="#FF00695C"
+        android:pathData="M55,80 H145 V90 H55 Z M55,105 H125 V115 H55 Z M55,130 H135 V140 H55 Z" />
+
+    <!-- Checkmark Circle -->
+    <path
+        android:fillColor="#FF4CAF50"
+        android:pathData="M140,150 C151.05,150 160,141.05 160,130 C160,118.95 151.05,110 140,110 C128.95,110 120,118.95 120,130 C120,141.05 128.95,150 140,150 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M130,130 L137,137 L150,122" />
+</vector>

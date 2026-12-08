@@ -3,10 +3,20 @@
     <string name="teb_data">TebData</string>
 
     <!-- Onboarding -->
-    <string name="welcome_title">Welcome to TebData Life</string>
-    <string name="welcome_desc">TebData Life reads your heart rate and step data from Android Health Connect and securely uploads it to your configured server.</string>
+    <string name="welcome_title">Welcome to TebData</string>
+    <string name="welcome_desc">Your smart health monitoring &amp; records platform</string>
     <string name="onboarding_points">• Data leaves your device only to the endpoint you configure.\n• Your API token is stored in encrypted storage.\n• Sync runs in the background on your chosen interval.</string>
     <string name="get_started">Get started</string>
+    <string name="login_or_register">Login / Register</string>
+
+    <string name="slide_1_title">Smart Health Tracking</string>
+    <string name="slide_1_desc">Real-time tracking for heart rate, steps, blood pressure and oxygen</string>
+    <string name="slide_2_title">Medical Record Management</string>
+    <string name="slide_2_desc">Instant access and organized storage for lab tests and prescriptions</string>
+    <string name="slide_3_title">AI Smart Analysis</string>
+    <string name="slide_3_desc">AI-powered medical insights and health summary reports</string>
+    <string name="slide_4_title">Secure Data Sync</string>
+    <string name="slide_4_desc">Encrypted cloud synchronization and Health Connect integration</string>
 
     <!-- Auth -->
     <string name="login_title">App Login</string>

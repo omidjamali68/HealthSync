@@ -6,14 +6,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.healthsync.ui.auth.AuthScreen
 import com.example.healthsync.ui.dashboard.DashboardScreen
+import com.example.healthsync.ui.healthprofile.HealthProfileScreen
 import com.example.healthsync.ui.healthrecord.HealthRecordScreen
 import com.example.healthsync.ui.medicalrecord.MedicalRecordScreen
 import com.example.healthsync.ui.onboarding.OnboardingScreen
 import com.example.healthsync.ui.permissions.PermissionsScreen
-import com.example.healthsync.ui.settings.SettingsScreen
-
-import com.example.healthsync.ui.healthprofile.HealthProfileScreen
 import com.example.healthsync.ui.profile.ProfileScreen
+import com.example.healthsync.ui.settings.SettingsScreen
 
 object Routes {
     const val AUTH = "auth"
@@ -28,17 +27,23 @@ object Routes {
 }
 
 @Composable
-fun NavGraph(navController: NavHostController, startDestination: String = Routes.AUTH) {
+fun NavGraph(navController: NavHostController, startDestination: String = Routes.ONBOARDING) {
     NavHost(navController = navController, startDestination = startDestination) {
-        composable(Routes.AUTH) {
-            AuthScreen(onLoginSuccess = {
-                navController.navigate(Routes.ONBOARDING) {
-                    popUpTo(Routes.AUTH) { inclusive = true }
-                }
-            })
-        }
         composable(Routes.ONBOARDING) {
-            OnboardingScreen(onContinue = { navController.navigate(Routes.PERMISSIONS) })
+            OnboardingScreen(
+                onNavigateToAuth = {
+                    navController.navigate(Routes.AUTH)
+                }
+            )
+        }
+        composable(Routes.AUTH) {
+            AuthScreen(
+                onLoginSuccess = {
+                    navController.navigate(Routes.DASHBOARD) {
+                        popUpTo(Routes.AUTH) { inclusive = true }
+                    }
+                }
+            )
         }
         composable(Routes.PERMISSIONS) {
             PermissionsScreen(onContinue = { navController.navigate(Routes.SETTINGS) })
@@ -49,7 +54,7 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
                 onOpenProfile = { navController.navigate(Routes.PROFILE) },
                 onOpenHealthProfile = { navController.navigate(Routes.HEALTH_PROFILE) },
                 onLogout = {
-                    navController.navigate(Routes.AUTH) {
+                    navController.navigate(Routes.ONBOARDING) {
                         popUpTo(0) { inclusive = true }
                     }
                 }
@@ -70,7 +75,7 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
                     }
                 },
                 onLogout = {
-                    navController.navigate(Routes.AUTH) {
+                    navController.navigate(Routes.ONBOARDING) {
                         popUpTo(0) { inclusive = true }
                     }
                 }
@@ -108,7 +113,7 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
             ProfileScreen(
                 onBack = { navController.popBackStack() },
                 onNavigateToLogin = {
-                    navController.navigate(Routes.AUTH) {
+                    navController.navigate(Routes.ONBOARDING) {
                         popUpTo(0) { inclusive = true }
                     }
                 },
@@ -121,7 +126,7 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
             HealthProfileScreen(
                 onBack = { navController.popBackStack() },
                 onNavigateToLogin = {
-                    navController.navigate(Routes.AUTH) {
+                    navController.navigate(Routes.ONBOARDING) {
                         popUpTo(0) { inclusive = true }
                     }
                 }
