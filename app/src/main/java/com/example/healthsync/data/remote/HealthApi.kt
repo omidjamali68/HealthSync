@@ -49,4 +49,15 @@ interface HealthApi {
     suspend fun getLatestInsight(
         @Url url: String
     ): Response<JsonElement>
+
+    @GET
+    suspend fun getHealthProfileByUser(
+        @Url url: String
+    ): Response<ResponseDto<HealthProfileViewModel>>
+
+    @PUT
+    suspend fun upsertHealthProfile(
+        @Url url: String,
+        @Body body: UpsertHealthProfileDto
+    ): Response<ResponseDto<JsonElement>>
 }

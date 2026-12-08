@@ -24,6 +24,10 @@ object ApiConfig {
     const val HEALTH_RECORDS_BY_USER = "api/health-records/by-user"
     const val HEALTH_INSIGHTS_LAST = "api/health-insights/last"
 
+    // Health profile endpoints
+    const val HEALTH_PROFILES = "api/health-profiles"
+    const val HEALTH_PROFILES_BY_USER = "api/health-profiles/by-user"
+
     // Medical record endpoints
     const val MEDICAL_RECORDS = "api/medical-records"
     const val MEDICAL_RECORDS_BY_USER = "api/medical-records/by-user"

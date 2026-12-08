@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 fun SettingsScreen(
     onContinue: () -> Unit,
     onOpenProfile: () -> Unit = {},
+    onOpenHealthProfile: () -> Unit = {},
     onLogout: () -> Unit,
     vm: SettingsViewModel = hiltViewModel(),
 ) {
@@ -128,6 +129,14 @@ fun SettingsScreen(
                 shape = MaterialTheme.shapes.medium
             ) {
                 Text(stringResource(R.string.profile_title))
+            }
+
+            OutlinedButton(
+                onClick = onOpenHealthProfile,
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.medium
+            ) {
+                Text(stringResource(R.string.health_profile_title))
             }
 
             Button(

@@ -181,4 +181,24 @@
     <string name="invalid_password_length">Password must be at least 8 characters including a-z.</string>
     <string name="password_mismatch">Password and confirm password must match.</string>
     <string name="server_connection_error">Server connection error.</string>
+
+    <!-- Health Profile -->
+    <string name="health_profile_title">Health Profile</string>
+    <string name="gender_label">Gender</string>
+    <string name="gender_select_placeholder">Select</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_female">Female</string>
+    <string name="gender_other">Other</string>
+    <string name="birth_date_label">Birth Date</string>
+    <string name="birth_date_placeholder">e.g., 1403/10/01</string>
+    <string name="height_cm_label">Height (cm)</string>
+    <string name="weight_kg_label">Weight (kg)</string>
+    <string name="health_status_desc_label">Health Status Description</string>
+    <string name="health_status_desc_placeholder">e.g., History of kidney stones</string>
+    <string name="health_status_desc_hint">Write your important medical history, chronic diseases, or special conditions.</string>
+    <string name="birth_date_required_error">Birth date is required.</string>
+    <string name="health_profile_saved_success">Saved successfully.</string>
+    <string name="health_profile_save_failed">Save failed.</string>
+    <string name="session_expired_warning">Your session has expired. Please log in again.</string>
+    <string name="error_loading_data">Error loading data.</string>
 </resources>

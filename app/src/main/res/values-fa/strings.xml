@@ -181,4 +181,24 @@
     <string name="invalid_password_length">رمز عبور باید 8 کاراکتر و حداقل شامل یک حروف a-z باشد.</string>
     <string name="password_mismatch">رمز عبور و تکرار آن باید یکسان باشند.</string>
     <string name="server_connection_error">خطا در ارتباط با سرور.</string>
+
+    <!-- Health Profile -->
+    <string name="health_profile_title">پروفایل سلامت</string>
+    <string name="gender_label">جنسیت</string>
+    <string name="gender_select_placeholder">انتخاب کنید</string>
+    <string name="gender_male">مرد</string>
+    <string name="gender_female">زن</string>
+    <string name="gender_other">سایر</string>
+    <string name="birth_date_label">تاریخ تولد</string>
+    <string name="birth_date_placeholder">مثلاً 1403/10/01</string>
+    <string name="height_cm_label">قد (cm)</string>
+    <string name="weight_kg_label">وزن (kg)</string>
+    <string name="health_status_desc_label">توضیحات وضعیت سلامت</string>
+    <string name="health_status_desc_placeholder">مثلاً: دارای سابقه سنگ کلیه</string>
+    <string name="health_status_desc_hint">سوابق مهم پزشکی، بیماری‌های مزمن یا شرایط خاص خود را بنویسید.</string>
+    <string name="birth_date_required_error">تاریخ تولد الزامی است.</string>
+    <string name="health_profile_saved_success">ذخیره شد.</string>
+    <string name="health_profile_save_failed">ذخیره انجام نشد.</string>
+    <string name="session_expired_warning">جلسه شما منقضی شده است. لطفاً دوباره وارد شوید.</string>
+    <string name="error_loading_data">خطا در دریافت اطلاعات.</string>
 </resources>

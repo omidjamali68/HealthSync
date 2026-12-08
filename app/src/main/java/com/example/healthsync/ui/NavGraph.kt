@@ -12,6 +12,7 @@ import com.example.healthsync.ui.onboarding.OnboardingScreen
 import com.example.healthsync.ui.permissions.PermissionsScreen
 import com.example.healthsync.ui.settings.SettingsScreen
 
+import com.example.healthsync.ui.healthprofile.HealthProfileScreen
 import com.example.healthsync.ui.profile.ProfileScreen
 
 object Routes {
@@ -23,6 +24,7 @@ object Routes {
     const val HEALTH_RECORD = "health_record"
     const val MEDICAL_RECORD = "medical_record"
     const val PROFILE = "profile"
+    const val HEALTH_PROFILE = "health_profile"
 }
 
 @Composable
@@ -45,6 +47,7 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
             SettingsScreen(
                 onContinue = { navController.navigate(Routes.DASHBOARD) },
                 onOpenProfile = { navController.navigate(Routes.PROFILE) },
+                onOpenHealthProfile = { navController.navigate(Routes.HEALTH_PROFILE) },
                 onLogout = {
                     navController.navigate(Routes.AUTH) {
                         popUpTo(0) { inclusive = true }
@@ -103,6 +106,19 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
         }
         composable(Routes.PROFILE) {
             ProfileScreen(
+                onBack = { navController.popBackStack() },
+                onNavigateToLogin = {
+                    navController.navigate(Routes.AUTH) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                },
+                onOpenHealthProfile = {
+                    navController.navigate(Routes.HEALTH_PROFILE)
+                }
+            )
+        }
+        composable(Routes.HEALTH_PROFILE) {
+            HealthProfileScreen(
                 onBack = { navController.popBackStack() },
                 onNavigateToLogin = {
                     navController.navigate(Routes.AUTH) {
