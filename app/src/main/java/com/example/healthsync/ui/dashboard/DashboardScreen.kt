@@ -33,11 +33,14 @@ import com.example.healthsync.ui.components.AppBottomNavigation
 import com.example.healthsync.util.DateUtils
 import kotlinx.serialization.json.Json
 
+import androidx.compose.material.icons.filled.Person
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
     onOpenSettings: () -> Unit,
     onOpenPermissions: () -> Unit,
+    onOpenProfile: () -> Unit = {},
     onNavigateToRoute: (String) -> Unit = {},
     onLogout: () -> Unit,
     vm: DashboardViewModel = hiltViewModel(),
@@ -102,6 +105,13 @@ fun DashboardScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = onOpenProfile) {
+                        Icon(
+                            imageVector = Icons.Default.Person,
+                            contentDescription = stringResource(R.string.user_profile),
+                            tint = Color.White
+                        )
+                    }
                     TextButton(
                         onClick = onOpenPermissions,
                         contentPadding = PaddingValues(horizontal = 4.dp)

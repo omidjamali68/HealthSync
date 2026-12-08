@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 @Composable
 fun SettingsScreen(
     onContinue: () -> Unit,
+    onOpenProfile: () -> Unit = {},
     onLogout: () -> Unit,
     vm: SettingsViewModel = hiltViewModel(),
 ) {
@@ -118,8 +119,16 @@ fun SettingsScreen(
             Text(
                 text = stringResource(R.string.account_management),
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.error
+                color = MaterialTheme.colorScheme.primary
             )
+
+            OutlinedButton(
+                onClick = onOpenProfile,
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.medium
+            ) {
+                Text(stringResource(R.string.profile_title))
+            }
 
             Button(
                 onClick = { showLogoutDialog = true },

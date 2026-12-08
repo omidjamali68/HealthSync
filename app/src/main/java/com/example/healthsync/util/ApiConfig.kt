@@ -14,6 +14,8 @@ object ApiConfig {
     // Auth endpoints (prefixed with the API path)
     const val AUTH_SEND_CODE = "api/auth/send-verification-code"
     const val AUTH_LOGIN = "api/auth/register-or-login"
+    const val AUTH_USER_INFO = "api/auth/user-info"
+    const val AUTH_COMPLETE_USER_INFO = "api/auth/complete-user-info"
 
     // Health record endpoints
     const val HEALTH_RECORDS = "api/health-records"

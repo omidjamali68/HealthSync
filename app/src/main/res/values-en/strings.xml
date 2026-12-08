@@ -156,4 +156,29 @@
     <string name="filter_title_category_placeholder">Title or category…</string>
     <string name="filter_date_header_label">Filter by date:</string>
     <string name="filter_date_placeholder">Select date…</string>
+
+    <!-- User Profile -->
+    <string name="profile_title">Complete User Information</string>
+    <string name="user_profile">User Profile</string>
+    <string name="profile_must_login_warning">Please log in to view this page.</string>
+    <string name="login_to_account">Log In to Account</string>
+    <string name="full_name_label">Full Name</string>
+    <string name="full_name_placeholder">Full Name</string>
+    <string name="email_label">Email</string>
+    <string name="email_placeholder">example@mail.com</string>
+    <string name="password_label">Password</string>
+    <string name="password_placeholder">Minimum 8 characters containing a-z</string>
+    <string name="confirm_password_label">Confirm Password</string>
+    <string name="confirm_password_placeholder">Repeat Password</string>
+    <string name="status_verified">Verified</string>
+    <string name="status_unverified">Unverified</string>
+    <string name="save_profile_info">Save Information</string>
+    <string name="saving_info">Saving…</string>
+    <string name="profile_saved_success">Information saved successfully.</string>
+    <string name="profile_save_failed">Failed to save information.</string>
+    <string name="invalid_national_code">National Code must be exactly 10 digits.</string>
+    <string name="invalid_email_format">Invalid email format.</string>
+    <string name="invalid_password_length">Password must be at least 8 characters including a-z.</string>
+    <string name="password_mismatch">Password and confirm password must match.</string>
+    <string name="server_connection_error">Server connection error.</string>
 </resources>

@@ -12,6 +12,8 @@ import com.example.healthsync.ui.onboarding.OnboardingScreen
 import com.example.healthsync.ui.permissions.PermissionsScreen
 import com.example.healthsync.ui.settings.SettingsScreen
 
+import com.example.healthsync.ui.profile.ProfileScreen
+
 object Routes {
     const val AUTH = "auth"
     const val ONBOARDING = "onboarding"
@@ -20,6 +22,7 @@ object Routes {
     const val DASHBOARD = "dashboard"
     const val HEALTH_RECORD = "health_record"
     const val MEDICAL_RECORD = "medical_record"
+    const val PROFILE = "profile"
 }
 
 @Composable
@@ -41,6 +44,7 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
         composable(Routes.SETTINGS) {
             SettingsScreen(
                 onContinue = { navController.navigate(Routes.DASHBOARD) },
+                onOpenProfile = { navController.navigate(Routes.PROFILE) },
                 onLogout = {
                     navController.navigate(Routes.AUTH) {
                         popUpTo(0) { inclusive = true }
@@ -52,6 +56,7 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
             DashboardScreen(
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                 onOpenPermissions = { navController.navigate(Routes.PERMISSIONS) },
+                onOpenProfile = { navController.navigate(Routes.PROFILE) },
                 onNavigateToRoute = { targetRoute ->
                     if (targetRoute != Routes.DASHBOARD) {
                         navController.navigate(targetRoute) {
@@ -92,6 +97,16 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
                             launchSingleTop = true
                             restoreState = true
                         }
+                    }
+                }
+            )
+        }
+        composable(Routes.PROFILE) {
+            ProfileScreen(
+                onBack = { navController.popBackStack() },
+                onNavigateToLogin = {
+                    navController.navigate(Routes.AUTH) {
+                        popUpTo(0) { inclusive = true }
                     }
                 }
             )

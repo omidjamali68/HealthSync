@@ -156,4 +156,29 @@
     <string name="filter_title_category_placeholder">عنوان یا دسته‌بندی…</string>
     <string name="filter_date_header_label">فیلتر بر اساس تاریخ:</string>
     <string name="filter_date_placeholder">تاریخ را انتخاب کنید…</string>
+
+    <!-- User Profile -->
+    <string name="profile_title">تکمیل اطلاعات کاربری</string>
+    <string name="user_profile">پروفایل کاربری</string>
+    <string name="profile_must_login_warning">برای مشاهده این صفحه ابتدا وارد حساب کاربری شوید.</string>
+    <string name="login_to_account">ورود به حساب</string>
+    <string name="full_name_label">نام و نام خانوادگی</string>
+    <string name="full_name_placeholder">نام کامل</string>
+    <string name="email_label">ایمیل</string>
+    <string name="email_placeholder">example@mail.com</string>
+    <string name="password_label">رمز عبور</string>
+    <string name="password_placeholder">حداقل 8 کاراکتر شامل حروف a-z</string>
+    <string name="confirm_password_label">تکرار رمز عبور</string>
+    <string name="confirm_password_placeholder">تکرار رمز عبور</string>
+    <string name="status_verified">تایید شده</string>
+    <string name="status_unverified">تایید نشده</string>
+    <string name="save_profile_info">ذخیره اطلاعات</string>
+    <string name="saving_info">در حال ذخیره…</string>
+    <string name="profile_saved_success">اطلاعات با موفقیت ذخیره شد.</string>
+    <string name="profile_save_failed">ذخیره اطلاعات انجام نشد.</string>
+    <string name="invalid_national_code">کد ملی باید دقیقاً 10 رقم باشد.</string>
+    <string name="invalid_email_format">فرمت ایمیل معتبر نیست.</string>
+    <string name="invalid_password_length">رمز عبور باید 8 کاراکتر و حداقل شامل یک حروف a-z باشد.</string>
+    <string name="password_mismatch">رمز عبور و تکرار آن باید یکسان باشند.</string>
+    <string name="server_connection_error">خطا در ارتباط با سرور.</string>
 </resources>

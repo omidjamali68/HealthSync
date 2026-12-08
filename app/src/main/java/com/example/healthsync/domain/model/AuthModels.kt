@@ -39,3 +39,19 @@ data class ResponseDto<T>(
     @SerialName("data")
     val data: T? = null
 )
+
+@Serializable
+data class CompleteUserInfoViewModel(
+    @SerialName("userId")
+    val userId: String? = null,
+    @SerialName("fullName")
+    val fullName: String? = null,
+    @SerialName("email")
+    val email: String? = null,
+    @SerialName("nationalCode")
+    val nationalCode: String? = null,
+    @SerialName("password")
+    val password: String? = null,
+    @SerialName("confirmPassword")
+    val confirmPassword: String? = null
+)
