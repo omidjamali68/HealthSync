@@ -57,16 +57,30 @@ class HealthProfileViewModel @Inject constructor(
                     val profile = result.profile
                     if (profile != null) {
                         val formattedBirthDate = profile.birthDate?.let { isoDate ->
-                            DateUtils.formatIsoDateTime(isoDate, isPersian = true)
+                            val zdt = DateUtils.parseIsoToZonedDateTime(isoDate)
+                            if (zdt != null) {
+                                DateUtils.formatZonedDateTime(zdt, isPersian = true, includeTime = false)
+                            } else {
+                                DateUtils.formatIsoDateTime(isoDate, isPersian = true).substringBefore(" ")
+                            }
                         } ?: ""
+
+                        fun formatNumber(value: Double?): String {
+                            if (value == null) return ""
+                            return if (value % 1.0 == 0.0) {
+                                value.toLong().toString()
+                            } else {
+                                value.toString()
+                            }
+                        }
 
                         _uiState.update {
                             it.copy(
                                 isLoading = false,
                                 gender = profile.gender,
                                 birthDate = formattedBirthDate,
-                                heightCm = profile.heightCm?.toString() ?: "",
-                                weightKg = profile.weightKg?.toString() ?: "",
+                                heightCm = formatNumber(profile.heightCm),
+                                weightKg = formatNumber(profile.weightKg),
                                 healthStatusDescription = profile.healthStatusDescription ?: ""
                             )
                         }
