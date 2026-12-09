@@ -120,6 +120,10 @@ fun DashboardScreen(
                         scope.launch { drawerState.close() }
                         onOpenSettings()
                     },
+                    onNavigateToAbout = {
+                        scope.launch { drawerState.close() }
+                        onNavigateToRoute(Routes.ABOUT)
+                    },
                     onLogout = {
                         scope.launch { drawerState.close() }
                         showLogoutDialog = true

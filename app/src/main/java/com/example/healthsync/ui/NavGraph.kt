@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.healthsync.ui.about.AboutScreen
 import com.example.healthsync.ui.auth.AuthScreen
 import com.example.healthsync.ui.dashboard.DashboardScreen
 import com.example.healthsync.ui.healthprofile.HealthProfileScreen
@@ -24,6 +25,7 @@ object Routes {
     const val MEDICAL_RECORD = "medical_record"
     const val PROFILE = "profile"
     const val HEALTH_PROFILE = "health_profile"
+    const val ABOUT = "about"
 }
 
 @Composable
@@ -131,6 +133,11 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
                         popUpTo(0) { inclusive = true }
                     }
                 }
+            )
+        }
+        composable(Routes.ABOUT) {
+            AboutScreen(
+                onBack = { navController.popBackStack() }
             )
         }
     }

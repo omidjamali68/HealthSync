@@ -64,12 +64,13 @@ fun AppDrawer(
     onNavigateToHealthProfile: () -> Unit,
     onNavigateToPermissions: () -> Unit,
     onNavigateToSettings: () -> Unit,
+    onNavigateToAbout: () -> Unit = {},
     onLogout: () -> Unit,
     onShowMessage: ((String) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    val displayUserName = userName.ifBlank { "امید جمالی" }
-    val displayUserMobile = (userMobile.ifBlank { "09372216032" }).toPersianDigits()
+    val displayUserName = userName.ifBlank { "کاربر" }
+    val displayUserMobile = (userMobile.ifBlank { "" }).toPersianDigits()
 
     val primaryGreen = Color(0xFF10B981)
 
@@ -95,11 +96,6 @@ fun AppDrawer(
             onClick = onNavigateToSettings
         ),
         DrawerMenuItem(
-            title = "خرید اشتراک",
-            icon = Icons.Default.AccountBalanceWallet,
-            onClick = { onShowMessage?.invoke("بخش خرید اشتراک به زودی فعال می‌شود") }
-        ),
-        DrawerMenuItem(
             title = "یادآوری",
             icon = Icons.Default.NotificationsNone,
             onClick = { onShowMessage?.invoke("بخش یادآوری به زودی فعال می‌شود") }
@@ -107,7 +103,7 @@ fun AppDrawer(
         DrawerMenuItem(
             title = "درباره طب‌دیتا",
             icon = Icons.Default.Info,
-            onClick = { onShowMessage?.invoke("سامانه هوشمند پایش سلامت طب‌دیتا لایف v1.0") }
+            onClick = onNavigateToAbout
         ),
         DrawerMenuItem(
             title = "ویدئو آموزشی",
@@ -120,19 +116,9 @@ fun AppDrawer(
             onClick = { onShowMessage?.invoke("لینک دعوت از دوستان به زودی فعال می‌شود") }
         ),
         DrawerMenuItem(
-            title = "پرسش‌های متداول",
-            icon = Icons.AutoMirrored.Filled.HelpOutline,
-            onClick = { onShowMessage?.invoke("بخش پرسش‌های متداول در دسترس است") }
-        ),
-        DrawerMenuItem(
-            title = "چالش‌ها",
-            icon = Icons.Default.OutlinedFlag,
-            onClick = { onShowMessage?.invoke("چالش‌های سلامتی به زودی آغاز می‌شوند") }
-        ),
-        DrawerMenuItem(
             title = "ارتباط با پشتیبانی",
             icon = Icons.Default.HeadsetMic,
-            onClick = { onShowMessage?.invoke("پشتیبانی: support@tebdata.ir") }
+            onClick = { onShowMessage?.invoke("پشتیبانی: o.jamali2016@gmail.com") }
         ),
         DrawerMenuItem(
             title = stringResource(R.string.logout),
