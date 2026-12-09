@@ -21,6 +21,34 @@ object JwtUtils {
         }
     }
 
+    fun getUserId(token: String?): String? {
+        if (token.isNullOrBlank()) return null
+        val parts = token.split(".")
+        if (parts.size < 2) return null
+
+        return try {
+            val jsonString = decodeBase64(parts[1]) ?: return null
+            val jsonObject = JSONObject(jsonString)
+            val idKeys = listOf(
+                "sub",
+                "nameid",
+                "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier",
+                "userId",
+                "id",
+                "user_id"
+            )
+            for (key in idKeys) {
+                if (jsonObject.has(key)) {
+                    val value = jsonObject.optString(key)
+                    if (value.isNotBlank()) return value
+                }
+            }
+            null
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     private fun decodeBase64(base64Str: String): String? {
         return try {
             val flags = Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING

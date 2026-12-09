@@ -10,6 +10,7 @@ import com.example.healthsync.domain.model.ResponseDto
 import com.example.healthsync.domain.model.SendCodeResponse
 import com.example.healthsync.util.ApiConfig
 import kotlinx.serialization.json.JsonElement
+import org.json.JSONObject
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -28,7 +29,8 @@ class AuthRepository @Inject constructor(
                 val body = response.body() ?: throw Exception("Empty response body")
                 Result.success(body)
             } else {
-                Result.failure(Exception("Failed to send code: ${response.code()}"))
+                val errorMsg = parseErrorResponse(response, "خطا در ارسال کد تایید")
+                Result.failure(Exception(errorMsg))
             }
         } catch (e: Exception) {
             Result.failure(e)
@@ -44,7 +46,8 @@ class AuthRepository @Inject constructor(
             if (response.isSuccessful) {
                 Result.success(response.body() ?: throw Exception("Empty response"))
             } else {
-                Result.failure(Exception("Login failed: ${response.code()}"))
+                val errorMsg = parseErrorResponse(response, "خطا در ورود به حساب")
+                Result.failure(Exception(errorMsg))
             }
         } catch (e: Exception) {
             Result.failure(e)
@@ -61,7 +64,8 @@ class AuthRepository @Inject constructor(
                 val body = response.body() ?: throw Exception("Empty response body")
                 Result.success(body)
             } else {
-                Result.failure(Exception("Failed to load user info: ${response.code()}"))
+                val errorMsg = parseErrorResponse(response, "خطا در دریافت اطلاعات کاربری")
+                Result.failure(Exception(errorMsg))
             }
         } catch (e: Exception) {
             Result.failure(e)
@@ -78,10 +82,48 @@ class AuthRepository @Inject constructor(
                 val body = response.body() ?: throw Exception("Empty response body")
                 Result.success(body)
             } else {
-                Result.failure(Exception("Failed to save profile: ${response.code()}"))
+                val errorMsg = parseErrorResponse(response, "خطا در ذخیره پروفایل")
+                Result.failure(Exception(errorMsg))
             }
         } catch (e: Exception) {
             Result.failure(e)
+        }
+    }
+
+    private fun <T> parseErrorResponse(response: retrofit2.Response<T>, defaultMsg: String): String {
+        return try {
+            val errorBodyStr = response.errorBody()?.string()
+            if (!errorBodyStr.isNullOrBlank()) {
+                val json = JSONObject(errorBodyStr)
+                if (json.has("message") && !json.isNull("message")) {
+                    val msg = json.optString("message")
+                    if (msg.isNotBlank()) return msg
+                }
+                if (json.has("error") && !json.isNull("error")) {
+                    val err = json.optString("error")
+                    if (err.isNotBlank()) return err
+                }
+                if (json.has("title") && !json.isNull("title")) {
+                    val title = json.optString("title")
+                    if (title.isNotBlank()) return title
+                }
+                if (json.has("errors") && !json.isNull("errors")) {
+                    val errorsObj = json.optJSONObject("errors")
+                    if (errorsObj != null) {
+                        val firstKey = errorsObj.keys().asSequence().firstOrNull()
+                        if (firstKey != null) {
+                            val arr = errorsObj.optJSONArray(firstKey)
+                            if (arr != null && arr.length() > 0) {
+                                val firstErr = arr.optString(0)
+                                if (firstErr.isNotBlank()) return firstErr
+                            }
+                        }
+                    }
+                }
+            }
+            "$defaultMsg (${response.code()})"
+        } catch (e: Exception) {
+            "$defaultMsg (${response.code()})"
         }
     }
 }

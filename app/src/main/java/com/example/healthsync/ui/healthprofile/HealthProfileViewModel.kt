@@ -132,14 +132,19 @@ class HealthProfileViewModel @Inject constructor(
             return
         }
 
-        val convertedBirthDate = DateUtils.convertJalaliStringToGregorian(state.birthDate.trim())
+        val rawBirthDate = state.birthDate.trim()
+        val convertedBirthDate = DateUtils.convertJalaliStringToGregorian(rawBirthDate)
+        val isoBirthDate = if (convertedBirthDate.isNotBlank() && !convertedBirthDate.contains("T")) {
+            "${convertedBirthDate}T00:00:00"
+        } else convertedBirthDate
+
         val heightVal = state.heightCm.trim().toDoubleOrNull()
         val weightVal = state.weightKg.trim().toDoubleOrNull()
         val descNorm = state.healthStatusDescription.trim().ifEmpty { null }
 
         val dto = UpsertHealthProfileDto(
             gender = state.gender,
-            birthDate = convertedBirthDate.ifBlank { null },
+            birthDate = isoBirthDate.ifBlank { null },
             heightCm = heightVal,
             weightKg = weightVal,
             healthStatusDescription = descNorm

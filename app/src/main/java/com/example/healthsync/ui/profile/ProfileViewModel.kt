@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.healthsync.R
 import com.example.healthsync.data.repository.AuthRepository
 import com.example.healthsync.domain.model.CompleteUserInfoViewModel
+import com.example.healthsync.util.JwtUtils
 import com.example.healthsync.util.SessionManager
 import com.example.healthsync.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -189,8 +190,12 @@ class ProfileViewModel @Inject constructor(
             return
         }
 
+        val token = sessionManager.getToken()
+        val userIdFromToken = JwtUtils.getUserId(token)
+        val finalUserId = state.userId.ifBlank { userIdFromToken ?: "" }
+
         val dto = CompleteUserInfoViewModel(
-            userId = state.userId,
+            userId = finalUserId,
             fullName = fullNameNorm,
             email = emailNorm,
             nationalCode = nationalCodeNorm,
