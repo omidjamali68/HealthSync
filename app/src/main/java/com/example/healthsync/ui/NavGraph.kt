@@ -65,6 +65,7 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                 onOpenPermissions = { navController.navigate(Routes.PERMISSIONS) },
                 onOpenProfile = { navController.navigate(Routes.PROFILE) },
+                onOpenHealthProfile = { navController.navigate(Routes.HEALTH_PROFILE) },
                 onNavigateToRoute = { targetRoute ->
                     if (targetRoute != Routes.DASHBOARD) {
                         navController.navigate(targetRoute) {

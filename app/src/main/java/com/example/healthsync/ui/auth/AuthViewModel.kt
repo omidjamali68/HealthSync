@@ -93,8 +93,13 @@ class AuthViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = true) }
             repository.registerOrLogin(_uiState.value.mobileNumber, code)
                 .onSuccess { response ->
-                    response.data?.token?.let { token ->
-                        sessionManager.saveToken(token)
+                    response.data?.let { loginData ->
+                        sessionManager.saveToken(loginData.token)
+                        if (loginData.mobile.isNotBlank()) {
+                            sessionManager.saveMobile(loginData.mobile)
+                        } else if (_uiState.value.mobileNumber.isNotBlank()) {
+                            sessionManager.saveMobile(_uiState.value.mobileNumber)
+                        }
                         _uiState.update { it.copy(isLoading = false, isLoggedIn = true) }
                     } ?: run {
                         _uiState.update { it.copy(isLoading = false, error = UiText.StringResource(R.string.error_getting_token)) }

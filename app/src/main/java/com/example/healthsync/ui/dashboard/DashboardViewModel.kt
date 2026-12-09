@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.healthsync.data.local.SecureConfigStore
 import com.example.healthsync.data.local.SyncLogEntity
+import com.example.healthsync.data.repository.AuthRepository
 import com.example.healthsync.data.repository.SyncRepository
 import com.example.healthsync.domain.model.*
 import com.example.healthsync.sync.SyncScheduler
@@ -13,9 +14,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.time.format.DateTimeFormatter
-import java.util.UUID
 import javax.inject.Inject
 
 data class DashboardUiState(
@@ -26,6 +24,8 @@ data class DashboardUiState(
     val logs: List<SyncLogEntity> = emptyList(),
     val selectedLog: SyncLogEntity? = null,
     val isAdmin: Boolean = false,
+    val userFullName: String = "",
+    val userMobile: String = "",
 )
 
 @HiltViewModel
@@ -34,6 +34,7 @@ class DashboardViewModel @Inject constructor(
     private val scheduler: SyncScheduler,
     private val config: SecureConfigStore,
     private val sessionManager: SessionManager,
+    private val authRepository: AuthRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(
@@ -41,11 +42,14 @@ class DashboardViewModel @Inject constructor(
             deviceId = config.deviceId,
             intervalMinutes = config.syncIntervalMinutes,
             isAdmin = sessionManager.isAdmin(),
+            userFullName = sessionManager.getFullName() ?: "",
+            userMobile = sessionManager.getMobile() ?: "",
         )
     )
     val state = _state.asStateFlow()
 
     init {
+        loadUserInfoIfNeeded()
         viewModelScope.launch {
             combine(
                 sync.queueSize,
@@ -60,8 +64,38 @@ class DashboardViewModel @Inject constructor(
                     deviceId = config.deviceId,
                     intervalMinutes = config.syncIntervalMinutes,
                     isAdmin = isAdmin,
+                    userFullName = sessionManager.getFullName() ?: "",
+                    userMobile = sessionManager.getMobile() ?: "",
                 )
             }.collect { _state.value = it }
+        }
+
+        viewModelScope.launch {
+            sessionManager.userFullNameFlow.collect { name ->
+                _state.value = _state.value.copy(userFullName = name)
+            }
+        }
+
+        viewModelScope.launch {
+            sessionManager.userMobileFlow.collect { mobile ->
+                _state.value = _state.value.copy(userMobile = mobile)
+            }
+        }
+    }
+
+    private fun loadUserInfoIfNeeded() {
+        if (sessionManager.isLoggedIn() && sessionManager.getFullName().isNullOrBlank()) {
+            viewModelScope.launch {
+                authRepository.getUserInfo().onSuccess { response ->
+                    if (response.isSuccess && response.data != null) {
+                        response.data.fullName?.let { name ->
+                            if (name.isNotBlank()) {
+                                sessionManager.saveFullName(name)
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -79,7 +113,6 @@ class DashboardViewModel @Inject constructor(
 
     fun sendTestData() {
         if (!sessionManager.isAdmin()) return
-        // ... (existing code)
     }
 
     fun logout() {

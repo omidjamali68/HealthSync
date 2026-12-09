@@ -35,12 +35,19 @@ import kotlinx.serialization.json.Json
 
 import androidx.compose.material.icons.filled.Person
 
+import android.widget.Toast
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.ui.platform.LocalContext
+import com.example.healthsync.ui.components.AppDrawer
+import kotlinx.coroutines.launch
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
     onOpenSettings: () -> Unit,
     onOpenPermissions: () -> Unit,
     onOpenProfile: () -> Unit = {},
+    onOpenHealthProfile: () -> Unit = {},
     onNavigateToRoute: (String) -> Unit = {},
     onLogout: () -> Unit,
     vm: DashboardViewModel = hiltViewModel(),
@@ -48,6 +55,9 @@ fun DashboardScreen(
     val s by vm.state.collectAsState()
     val isPersian = DateUtils.isPersianMode()
     val sheetState = rememberModalBottomSheetState()
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     var showLogoutDialog by remember { mutableStateOf(false) }
 
     if (showLogoutDialog) {
@@ -82,71 +92,79 @@ fun DashboardScreen(
         )
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.sync_dashboard),
-                        color = Color.White,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = { showLogoutDialog = true }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ExitToApp,
-                            contentDescription = stringResource(R.string.logout),
-                            tint = Color.White
-                        )
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        drawerContent = {
+            ModalDrawerSheet(
+                drawerContainerColor = Color.White,
+                drawerShape = RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp),
+                modifier = Modifier.width(320.dp)
+            ) {
+                AppDrawer(
+                    userName = s.userFullName,
+                    userMobile = s.userMobile,
+                    onClose = { scope.launch { drawerState.close() } },
+                    onNavigateToProfile = {
+                        scope.launch { drawerState.close() }
+                        onOpenProfile()
+                    },
+                    onNavigateToHealthProfile = {
+                        scope.launch { drawerState.close() }
+                        onOpenHealthProfile()
+                    },
+                    onNavigateToPermissions = {
+                        scope.launch { drawerState.close() }
+                        onOpenPermissions()
+                    },
+                    onNavigateToSettings = {
+                        scope.launch { drawerState.close() }
+                        onOpenSettings()
+                    },
+                    onLogout = {
+                        scope.launch { drawerState.close() }
+                        showLogoutDialog = true
+                    },
+                    onShowMessage = { msg ->
+                        Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                     }
-                },
-                actions = {
-                    IconButton(onClick = onOpenProfile) {
-                        Icon(
-                            imageVector = Icons.Default.Person,
-                            contentDescription = stringResource(R.string.user_profile),
-                            tint = Color.White
-                        )
-                    }
-                    TextButton(
-                        onClick = onOpenPermissions,
-                        contentPadding = PaddingValues(horizontal = 4.dp)
-                    ) {
-                        Text(
-                            stringResource(R.string.permissions_tab),
-                            color = Color.White,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-                    TextButton(
-                        onClick = onOpenSettings,
-                        contentPadding = PaddingValues(horizontal = 4.dp)
-                    ) {
-                        Text(
-                            stringResource(R.string.settings_tab),
-                            color = Color.White,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary
                 )
-            )
-        },
-        bottomBar = {
-            AppBottomNavigation(
-                currentRoute = Routes.DASHBOARD,
-                onNavigate = onNavigateToRoute
-            )
+            }
         }
-    ) { inner ->
+    ) {
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = {
+                        Text(
+                            text = stringResource(R.string.sync_dashboard),
+                            color = Color.White,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = { scope.launch { drawerState.open() } }) {
+                            Icon(
+                                imageVector = Icons.Default.Menu,
+                                contentDescription = stringResource(R.string.menu),
+                                tint = Color.White
+                            )
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.primary
+                    )
+                )
+            },
+            bottomBar = {
+                AppBottomNavigation(
+                    currentRoute = Routes.DASHBOARD,
+                    onNavigate = onNavigateToRoute
+                )
+            }
+        ) { inner ->
         Column(
             modifier = Modifier
                 .padding(inner)
@@ -317,6 +335,7 @@ fun DashboardScreen(
             }
         }
     }
+}
 }
 
 @Composable

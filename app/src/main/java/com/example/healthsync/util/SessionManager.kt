@@ -32,14 +32,38 @@ class SessionManager @Inject constructor(
     private val _isAdmin = MutableStateFlow(JwtUtils.isAdmin(getToken()))
     val isAdminFlow: StateFlow<Boolean> = _isAdmin.asStateFlow()
 
+    private val _userMobile = MutableStateFlow(getMobile() ?: "")
+    val userMobileFlow: StateFlow<String> = _userMobile.asStateFlow()
+
+    private val _userFullName = MutableStateFlow(getFullName() ?: "")
+    val userFullNameFlow: StateFlow<String> = _userFullName.asStateFlow()
+
     fun saveToken(token: String) {
         prefs.edit().putString("auth_token", token).apply()
         _isLoggedIn.value = !token.isBlank()
         _isAdmin.value = JwtUtils.isAdmin(token)
     }
 
+    fun saveMobile(mobile: String) {
+        prefs.edit().putString("user_mobile", mobile).apply()
+        _userMobile.value = mobile
+    }
+
+    fun saveFullName(fullName: String) {
+        prefs.edit().putString("user_fullname", fullName).apply()
+        _userFullName.value = fullName
+    }
+
     fun getToken(): String? {
         return prefs.getString("auth_token", null)
+    }
+
+    fun getMobile(): String? {
+        return prefs.getString("user_mobile", null)
+    }
+
+    fun getFullName(): String? {
+        return prefs.getString("user_fullname", null)
     }
 
     fun isLoggedIn(): Boolean {
@@ -54,5 +78,7 @@ class SessionManager @Inject constructor(
         prefs.edit().clear().apply()
         _isLoggedIn.value = false
         _isAdmin.value = false
+        _userMobile.value = ""
+        _userFullName.value = ""
     }
 }

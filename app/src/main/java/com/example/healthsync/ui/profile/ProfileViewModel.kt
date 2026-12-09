@@ -82,6 +82,9 @@ class ProfileViewModel @Inject constructor(
                 .onSuccess { response ->
                     if (response.isSuccess && response.data != null) {
                         val info = response.data
+                        if (!info.fullName.isNullOrBlank()) {
+                            sessionManager.saveFullName(info.fullName)
+                        }
                         _uiState.update {
                             it.copy(
                                 isLoading = false,
@@ -208,6 +211,9 @@ class ProfileViewModel @Inject constructor(
             repository.completeUserInfo(dto)
                 .onSuccess { response ->
                     if (response.isSuccess) {
+                        if (fullNameNorm != null) {
+                            sessionManager.saveFullName(fullNameNorm)
+                        }
                         _uiState.update {
                             it.copy(
                                 isSaving = false,

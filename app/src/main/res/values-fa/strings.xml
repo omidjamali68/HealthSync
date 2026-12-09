@@ -211,4 +211,5 @@
     <string name="health_profile_save_failed">ذخیره انجام نشد.</string>
     <string name="session_expired_warning">جلسه شما منقضی شده است. لطفاً دوباره وارد شوید.</string>
     <string name="error_loading_data">خطا در دریافت اطلاعات.</string>
+    <string name="menu">منو</string>
 </resources>
