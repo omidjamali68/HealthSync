@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.healthsync.data.local.SecureConfigStore
 import com.example.healthsync.data.local.SyncLogEntity
 import com.example.healthsync.data.repository.AuthRepository
+import com.example.healthsync.data.repository.HealthRepository
 import com.example.healthsync.data.repository.SyncRepository
 import com.example.healthsync.domain.model.*
 import com.example.healthsync.sync.SyncScheduler
@@ -35,6 +36,7 @@ class DashboardViewModel @Inject constructor(
     private val config: SecureConfigStore,
     private val sessionManager: SessionManager,
     private val authRepository: AuthRepository,
+    private val healthRepository: HealthRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(
@@ -99,7 +101,21 @@ class DashboardViewModel @Inject constructor(
         }
     }
 
-    fun syncNow() = scheduler.runNow()
+    fun syncNow(onNavigateToPermissions: () -> Unit) {
+        viewModelScope.launch {
+            val avail = healthRepository.availability()
+            val hasPermissions = if (avail == HealthRepository.Availability.Available) {
+                healthRepository.hasAllPermissions()
+            } else {
+                false
+            }
+            if (hasPermissions) {
+                scheduler.runNow()
+            } else {
+                onNavigateToPermissions()
+            }
+        }
+    }
 
     fun selectLog(log: SyncLogEntity?) {
         _state.value = _state.value.copy(selectedLog = log)

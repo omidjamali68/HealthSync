@@ -48,7 +48,18 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
             )
         }
         composable(Routes.PERMISSIONS) {
-            PermissionsScreen(onContinue = { navController.navigate(Routes.SETTINGS) })
+            PermissionsScreen(
+                onContinue = {
+                    if (!navController.popBackStack()) {
+                        navController.navigate(Routes.SETTINGS)
+                    }
+                },
+                onBack = {
+                    if (!navController.popBackStack()) {
+                        navController.navigate(Routes.DASHBOARD)
+                    }
+                }
+            )
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(

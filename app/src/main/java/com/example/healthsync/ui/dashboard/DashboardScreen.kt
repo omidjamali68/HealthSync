@@ -251,7 +251,7 @@ fun DashboardScreen(
             
             // Quick Action Button
             Button(
-                onClick = vm::syncNow,
+                onClick = { vm.syncNow(onOpenPermissions) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(48.dp),
