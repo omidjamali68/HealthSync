@@ -53,8 +53,9 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
         composable(Routes.SETTINGS) {
             SettingsScreen(
                 onContinue = {
-                    if (!navController.popBackStack()) {
-                        navController.navigate(Routes.DASHBOARD)
+                    navController.navigate(Routes.DASHBOARD) {
+                        popUpTo(Routes.SETTINGS) { inclusive = true }
+                        launchSingleTop = true
                     }
                 }
             )

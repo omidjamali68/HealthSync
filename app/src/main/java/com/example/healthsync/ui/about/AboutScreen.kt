@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,6 +23,7 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.HeadsetMic
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -99,9 +101,9 @@ fun AboutScreen(
                     .background(
                         brush = Brush.verticalGradient(
                             colors = listOf(
-                                Color(0xFFC8F7C5),
-                                Color(0xFFE8F5E9),
-                                Color(0xFFFFF3E0)
+                                Color(0xFFD1FAE5),
+                                Color(0xFFECFDF5),
+                                Color(0xFFE0F2FE)
                             )
                         )
                     )
@@ -309,123 +311,230 @@ private fun AboutHeroGraphic(modifier: Modifier = Modifier) {
             val w = size.width
             val h = size.height
 
-            // Decorative background leaf/cloud shapes
-            val leafPath = Path().apply {
-                moveTo(w * 0.1f, h * 0.2f)
-                cubicTo(w * 0.3f, h * 0.05f, w * 0.5f, h * 0.1f, w * 0.45f, h * 0.35f)
-                cubicTo(w * 0.3f, h * 0.5f, w * 0.15f, h * 0.4f, w * 0.1f, h * 0.2f)
-                close()
+            // Background Ambient Glowing Circles
+            drawCircle(
+                color = Color(0xFF10B981).copy(alpha = 0.12f),
+                radius = w * 0.35f,
+                center = Offset(w * 0.2f, h * 0.3f)
+            )
+            drawCircle(
+                color = Color(0xFF3B82F6).copy(alpha = 0.10f),
+                radius = w * 0.30f,
+                center = Offset(w * 0.8f, h * 0.4f)
+            )
+
+            // ECG Heartbeat Line running across background
+            val ecgPath = Path().apply {
+                moveTo(0f, h * 0.65f)
+                lineTo(w * 0.15f, h * 0.65f)
+                lineTo(w * 0.22f, h * 0.58f)
+                lineTo(w * 0.28f, h * 0.72f)
+                lineTo(w * 0.35f, h * 0.30f)
+                lineTo(w * 0.42f, h * 0.82f)
+                lineTo(w * 0.48f, h * 0.55f)
+                lineTo(w * 0.54f, h * 0.65f)
+                lineTo(w * 0.75f, h * 0.65f)
+                lineTo(w * 0.80f, h * 0.52f)
+                lineTo(w * 0.85f, h * 0.75f)
+                lineTo(w * 0.90f, h * 0.65f)
+                lineTo(w, h * 0.65f)
             }
             drawPath(
-                path = leafPath,
-                color = Color(0xFF81C784).copy(alpha = 0.35f)
-            )
-
-            val fruitPath = Path().apply {
-                moveTo(w * 0.75f, h * 0.15f)
-                cubicTo(w * 0.95f, h * 0.1f, w * 0.98f, h * 0.35f, w * 0.8f, h * 0.45f)
-                cubicTo(w * 0.65f, h * 0.5f, w * 0.6f, h * 0.25f, w * 0.75f, h * 0.15f)
-                close()
-            }
-            drawPath(
-                path = fruitPath,
-                color = Color(0xFFFFB74D).copy(alpha = 0.4f)
-            )
-
-            // Smoothie Glass Jar body
-            val jarLeft = w * 0.15f
-            val jarTop = h * 0.28f
-            val jarWidth = w * 0.26f
-            val jarHeight = h * 0.48f
-
-            // Jar Handle
-            drawArc(
-                color = Color(0xFF81C784),
-                startAngle = 90f,
-                sweepAngle = 180f,
-                useCenter = false,
-                topLeft = Offset(jarLeft - jarWidth * 0.35f, jarTop + jarHeight * 0.2f),
-                size = Size(jarWidth * 0.45f, jarHeight * 0.5f),
-                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 10f)
-            )
-
-            // Jar Fill (Liquid)
-            drawRoundRect(
-                color = Color(0xFFA7F3D0),
-                topLeft = Offset(jarLeft, jarTop),
-                size = Size(jarWidth, jarHeight),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(24f, 24f)
-            )
-
-            // Jar Glass Outline
-            drawRoundRect(
-                color = Color(0xFF34D399),
-                topLeft = Offset(jarLeft, jarTop),
-                size = Size(jarWidth, jarHeight),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(24f, 24f),
-                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 6f)
-            )
-
-            // Straw sticking out of jar
-            val strawPath = Path().apply {
-                moveTo(jarLeft + jarWidth * 0.6f, jarTop + jarHeight * 0.3f)
-                lineTo(jarLeft + jarWidth * 1.1f, jarTop - jarHeight * 0.35f)
-                lineTo(jarLeft + jarWidth * 1.35f, jarTop - jarHeight * 0.3f)
-            }
-            drawPath(
-                path = strawPath,
-                color = Color(0xFF10B981),
+                path = ecgPath,
+                color = Color(0xFF10B981).copy(alpha = 0.35f),
                 style = androidx.compose.ui.graphics.drawscope.Stroke(
-                    width = 14f,
-                    cap = androidx.compose.ui.graphics.StrokeCap.Round
+                    width = 8f,
+                    cap = androidx.compose.ui.graphics.StrokeCap.Round,
+                    join = androidx.compose.ui.graphics.StrokeJoin.Round
                 )
             )
 
-            // Orange Slice on rim
-            drawCircle(
-                color = Color(0xFFFBBF24),
-                radius = 28f,
-                center = Offset(jarLeft + jarWidth * 0.85f, jarTop + 10f)
-            )
-            drawCircle(
-                color = Color(0xFFFFFBEB),
-                radius = 22f,
-                center = Offset(jarLeft + jarWidth * 0.85f, jarTop + 10f)
+            // Main Medical Record File / Digital Health Document Card
+            val docWidth = w * 0.38f
+            val docHeight = h * 0.58f
+            val docLeft = w * 0.31f
+            val docTop = h * 0.20f
+
+            // Document Shadow
+            drawRoundRect(
+                color = Color(0xFF0F172A).copy(alpha = 0.08f),
+                topLeft = Offset(docLeft + 8f, docTop + 12f),
+                size = Size(docWidth, docHeight),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(28f, 28f)
             )
 
-            // Mint Leaf on top
-            drawCircle(
-                color = Color(0xFF059669),
-                radius = 16f,
-                center = Offset(jarLeft + jarWidth * 0.3f, jarTop - 5f)
+            // Document Main Body
+            drawRoundRect(
+                color = Color.White,
+                topLeft = Offset(docLeft, docTop),
+                size = Size(docWidth, docHeight),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(28f, 28f)
+            )
+
+            // Document Border
+            drawRoundRect(
+                color = Color(0xFFA7F3D0),
+                topLeft = Offset(docLeft, docTop),
+                size = Size(docWidth, docHeight),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(28f, 28f),
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 4f)
+            )
+
+            // Header Banner of Document
+            val headerPath = Path().apply {
+                addRoundRect(
+                    androidx.compose.ui.geometry.RoundRect(
+                        rect = androidx.compose.ui.geometry.Rect(
+                            left = docLeft,
+                            top = docTop,
+                            right = docLeft + docWidth,
+                            bottom = docTop + docHeight * 0.28f
+                        ),
+                        topLeft = androidx.compose.ui.geometry.CornerRadius(28f, 28f),
+                        topRight = androidx.compose.ui.geometry.CornerRadius(28f, 28f),
+                        bottomLeft = androidx.compose.ui.geometry.CornerRadius(0f, 0f),
+                        bottomRight = androidx.compose.ui.geometry.CornerRadius(0f, 0f)
+                    )
+                )
+            }
+            drawPath(
+                path = headerPath,
+                color = Color(0xFF10B981)
+            )
+
+            // Medical Cross Symbol (+) on Document Header
+            val crossCenterX = docLeft + docWidth * 0.22f
+            val crossCenterY = docTop + docHeight * 0.14f
+            val crossSize = 14f
+            // Vertical bar
+            drawRoundRect(
+                color = Color.White,
+                topLeft = Offset(crossCenterX - 4f, crossCenterY - crossSize),
+                size = Size(8f, crossSize * 2),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f)
+            )
+            // Horizontal bar
+            drawRoundRect(
+                color = Color.White,
+                topLeft = Offset(crossCenterX - crossSize, crossCenterY - 4f),
+                size = Size(crossSize * 2, 8f),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f)
+            )
+
+            // Document Line Skeleton (Data metrics representation)
+            val lineLeft = docLeft + docWidth * 0.15f
+            val lineStartTop = docTop + docHeight * 0.38f
+            val lineSpacing = docHeight * 0.12f
+
+            // Line 1 (Metric 1 - Green bar)
+            drawRoundRect(
+                color = Color(0xFF10B981).copy(alpha = 0.85f),
+                topLeft = Offset(lineLeft, lineStartTop),
+                size = Size(docWidth * 0.70f, 10f),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f)
+            )
+
+            // Line 2 (Metric 2 - Blue bar)
+            drawRoundRect(
+                color = Color(0xFF3B82F6).copy(alpha = 0.75f),
+                topLeft = Offset(lineLeft, lineStartTop + lineSpacing),
+                size = Size(docWidth * 0.52f, 10f),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f)
+            )
+
+            // Line 3 (Metric 3 - Orange bar)
+            drawRoundRect(
+                color = Color(0xFFF59E0B).copy(alpha = 0.75f),
+                topLeft = Offset(lineLeft, lineStartTop + lineSpacing * 2),
+                size = Size(docWidth * 0.62f, 10f),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f)
+            )
+
+            // Line 4 (Metric 4 - Soft gray bar)
+            drawRoundRect(
+                color = Color(0xFFE2E8F0),
+                topLeft = Offset(lineLeft, lineStartTop + lineSpacing * 3),
+                size = Size(docWidth * 0.40f, 8f),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f)
             )
         }
 
-        // Floating Hearts & Sparkles Layer
-        Row(
+        // Floating Badges Overlay (AI, Security, Heart Rate)
+        // 1. AI Analysis Badge (Top Right)
+        Surface(
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(top = 28.dp, end = 36.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                .padding(top = 32.dp, end = 28.dp),
+            shape = RoundedCornerShape(20.dp),
+            color = Color.White,
+            shadowElevation = 6.dp
         ) {
-            Icon(
-                imageVector = Icons.Default.Favorite,
-                contentDescription = null,
-                tint = Color(0xFFF43F5E),
-                modifier = Modifier.size(20.dp)
-            )
-            Icon(
-                imageVector = Icons.Default.AutoAwesome,
-                contentDescription = null,
-                tint = Color(0xFFF59E0B),
-                modifier = Modifier.size(24.dp)
-            )
-            Icon(
-                imageVector = Icons.Default.Favorite,
-                contentDescription = null,
-                tint = Color(0xFFFB7185),
-                modifier = Modifier.size(16.dp)
-            )
+            Row(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.AutoAwesome,
+                    contentDescription = null,
+                    tint = Color(0xFFF59E0B),
+                    modifier = Modifier.size(18.dp)
+                )
+                Text(
+                    text = "تحلیل AI",
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF1F2937)
+                    )
+                )
+            }
+        }
+
+        // 2. Security Shield Badge (Center Left)
+        Surface(
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .padding(start = 24.dp, top = 20.dp),
+            shape = CircleShape,
+            color = Color(0xFFECFDF5),
+            border = BorderStroke(1.dp, Color(0xFFA7F3D0)),
+            shadowElevation = 4.dp
+        ) {
+            Box(
+                modifier = Modifier.padding(10.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Shield,
+                    contentDescription = null,
+                    tint = Color(0xFF10B981),
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+        }
+
+        // 3. Heart Health Badge (Bottom Right)
+        Surface(
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(bottom = 24.dp, end = 40.dp),
+            shape = CircleShape,
+            color = Color(0xFFFFF1F2),
+            border = BorderStroke(1.dp, Color(0xFFFECDD3)),
+            shadowElevation = 4.dp
+        ) {
+            Box(
+                modifier = Modifier.padding(10.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Favorite,
+                    contentDescription = null,
+                    tint = Color(0xFFF43F5E),
+                    modifier = Modifier.size(22.dp)
+                )
+            }
         }
     }
 }

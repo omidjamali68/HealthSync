@@ -204,14 +204,17 @@ fun SettingsScreen(
                 }
 
                 Button(
-                    onClick = vm::save,
+                    onClick = {
+                        vm.save()
+                        onContinue()
+                    },
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp),
                     shape = MaterialTheme.shapes.medium
                 ) {
                     Text(
-                        text = stringResource(R.string.save),
+                        text = stringResource(R.string.save_continue),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
