@@ -208,10 +208,6 @@ fun DashboardScreen(
                     HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f))
 
                     StatusItemRow(
-                        icon = Icons.Default.Devices,
-                        label = stringResource(R.string.device_id_label, s.deviceId)
-                    )
-                    StatusItemRow(
                         icon = Icons.Default.CloudDone,
                         label = stringResource(
                             R.string.last_sync_label,

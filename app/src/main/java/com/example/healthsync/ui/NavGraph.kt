@@ -52,12 +52,9 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(
-                onContinue = { navController.navigate(Routes.DASHBOARD) },
-                onOpenProfile = { navController.navigate(Routes.PROFILE) },
-                onOpenHealthProfile = { navController.navigate(Routes.HEALTH_PROFILE) },
-                onLogout = {
-                    navController.navigate(Routes.ONBOARDING) {
-                        popUpTo(0) { inclusive = true }
+                onContinue = {
+                    if (!navController.popBackStack()) {
+                        navController.navigate(Routes.DASHBOARD)
                     }
                 }
             )

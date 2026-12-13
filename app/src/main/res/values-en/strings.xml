@@ -85,6 +85,7 @@
     <string name="save">Save</string>
     <string name="save_continue">Save &amp; continue</string>
     <string name="language_selection">Language</string>
+    <string name="selected_language_label">Selected language: %1$s</string>
     <string name="persian">فارسی</string>
     <string name="english">English</string>
     <string name="saved_msg">Saved. Periodic sync scheduled.</string>

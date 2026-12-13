@@ -4,59 +4,49 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Devices
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-
-import androidx.compose.ui.res.stringResource
 import com.example.healthsync.R
-
-import androidx.compose.ui.graphics.Color
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     onContinue: () -> Unit,
-    onOpenProfile: () -> Unit = {},
-    onOpenHealthProfile: () -> Unit = {},
-    onLogout: () -> Unit,
     vm: SettingsViewModel = hiltViewModel(),
 ) {
     val s by vm.state.collectAsState()
-    var showLogoutDialog by remember { mutableStateOf(false) }
-
-    if (showLogoutDialog) {
-        AlertDialog(
-            onDismissRequest = { showLogoutDialog = false },
-            title = { Text(stringResource(R.string.logout)) },
-            text = { Text(stringResource(R.string.logout_confirm)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showLogoutDialog = false
-                        vm.logout()
-                        onLogout()
-                    }
-                ) {
-                    Text(stringResource(R.string.logout), color = MaterialTheme.colorScheme.error)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showLogoutDialog = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
-        )
-    }
 
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(
-                title = { Text(stringResource(R.string.settings_title), color = Color.White) },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+            TopAppBar(
+                title = {
+                    Text(
+                        stringResource(R.string.settings_title),
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onContinue) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.back_button),
+                            tint = Color.White
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary
                 )
             )
@@ -73,11 +63,32 @@ fun SettingsScreen(
             Text(
                 text = stringResource(R.string.sync_settings_title),
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Bold
+            )
+
+            // Read-only Device ID field
+            OutlinedTextField(
+                value = s.deviceId,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(stringResource(R.string.device_id)) },
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Default.Devices,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.medium
             )
             
+            // Sync Interval field
             OutlinedTextField(
-                value = s.intervalMinutes, onValueChange = vm::setInterval,
+                value = s.intervalMinutes,
+                onValueChange = vm::setInterval,
                 label = { Text(stringResource(R.string.sync_interval)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -87,65 +98,124 @@ fun SettingsScreen(
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
-            Text(stringResource(R.string.language_selection), style = MaterialTheme.typography.titleMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = s.language.startsWith("fa"),
-                    onClick = { vm.setLanguage("fa") },
-                    label = { Text(stringResource(R.string.persian)) }
+            // Language Selection Section with clear current selection indicator
+            val currentLangName = if (s.language.startsWith("fa")) {
+                stringResource(R.string.persian)
+            } else {
+                stringResource(R.string.english)
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(R.string.language_selection),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
                 )
-                FilterChip(
-                    selected = s.language.startsWith("en"),
-                    onClick = { vm.setLanguage("en") },
-                    label = { Text(stringResource(R.string.english)) }
+
+                Text(
+                    text = stringResource(R.string.selected_language_label, currentLangName),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val isFaSelected = s.language.startsWith("fa")
+                    val isEnSelected = s.language.startsWith("en")
+
+                    FilterChip(
+                        selected = isFaSelected,
+                        onClick = { vm.setLanguage("fa") },
+                        label = {
+                            Text(
+                                stringResource(R.string.persian),
+                                fontWeight = if (isFaSelected) FontWeight.Bold else FontWeight.Normal
+                            )
+                        },
+                        leadingIcon = if (isFaSelected) {
+                            {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        } else null,
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    )
+
+                    FilterChip(
+                        selected = isEnSelected,
+                        onClick = { vm.setLanguage("en") },
+                        label = {
+                            Text(
+                                stringResource(R.string.english),
+                                fontWeight = if (isEnSelected) FontWeight.Bold else FontWeight.Normal
+                            )
+                        },
+                        leadingIcon = if (isEnSelected) {
+                            {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        } else null,
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    )
+                }
             }
 
             if (s.isSaved) {
-                Text(stringResource(R.string.saved_msg), color = MaterialTheme.colorScheme.primary)
-            }
-            Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = vm::save, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.save)) }
-                Button(
-                    onClick = { vm.save(); onContinue() },
-                    modifier = Modifier.weight(1f),
-                ) { Text(stringResource(R.string.save_continue)) }
+                Text(
+                    stringResource(R.string.saved_msg),
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.bodySmall
+                )
             }
 
-            Spacer(Modifier.height(24.dp))
-            HorizontalDivider()
             Spacer(Modifier.height(16.dp))
 
-            Text(
-                text = stringResource(R.string.account_management),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
-
-            OutlinedButton(
-                onClick = onOpenProfile,
+            // Action Buttons Row: Back & Save
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Text(stringResource(R.string.profile_title))
-            }
+                OutlinedButton(
+                    onClick = onContinue,
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp),
+                    shape = MaterialTheme.shapes.medium
+                ) {
+                    Text(
+                        text = stringResource(R.string.back_button),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
 
-            OutlinedButton(
-                onClick = onOpenHealthProfile,
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium
-            ) {
-                Text(stringResource(R.string.health_profile_title))
-            }
-
-            Button(
-                onClick = { showLogoutDialog = true },
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                shape = MaterialTheme.shapes.medium
-            ) {
-                Text(stringResource(R.string.logout), color = Color.White)
+                Button(
+                    onClick = vm::save,
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp),
+                    shape = MaterialTheme.shapes.medium
+                ) {
+                    Text(
+                        text = stringResource(R.string.save),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
     }
