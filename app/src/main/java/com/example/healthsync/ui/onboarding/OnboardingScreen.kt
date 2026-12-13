@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -95,7 +96,7 @@ fun OnboardingScreen(
                     contentDescription = stringResource(R.string.teb_data),
                     modifier = Modifier
                         .size(88.dp)
-                        .clip(CircleShape)
+                        .clip(RoundedCornerShape(18.dp))
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))

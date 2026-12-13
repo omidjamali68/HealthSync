@@ -101,7 +101,7 @@ fun AppDrawer(
             onClick = { onShowMessage?.invoke("بخش یادآوری به زودی فعال می‌شود") }
         ),
         DrawerMenuItem(
-            title = "درباره طب‌دیتا",
+            title = "درباره طب دیتا",
             icon = Icons.Default.Info,
             onClick = onNavigateToAbout
         ),
