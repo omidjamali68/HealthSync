@@ -103,6 +103,7 @@
     <string name="latest_insight">Latest AI Insight</string>
     <string name="get_latest_insight">Get AI Insight</string>
     <string name="request_new_insight">Request New Insight</string>
+    <string name="no_insight_available">No AI insight available for your data yet.</string>
     <string name="insight_daily_limit_notice">New insight request sent. (Daily limit: 3 requests per day)</string>
     <string name="insight_limit_hint">Daily limit: max 3 requests per day</string>
     <string name="submit_record">Register Health Record</string>

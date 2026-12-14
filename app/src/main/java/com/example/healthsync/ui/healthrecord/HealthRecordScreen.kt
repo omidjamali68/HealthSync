@@ -92,7 +92,7 @@ fun HealthRecordScreen(
     val s by vm.state.collectAsState()
     val isPersian = DateUtils.isPersianMode()
     val snackbarHostState = remember { SnackbarHostState() }
-    var isInsightExpanded by remember { mutableStateOf(false) }
+    var isInsightExpanded by remember { mutableStateOf(true) }
 
     LaunchedEffect(s.message) {
         s.message?.let { msg ->
@@ -133,83 +133,110 @@ fun HealthRecordScreen(
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
         ) {
-            if (!s.latestInsight.isNullOrBlank() || s.insightLoading) {
-                ElevatedCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                        .clickable { isInsightExpanded = !isInsightExpanded },
-                    colors = CardDefaults.elevatedCardColors(
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer
-                    )
-                ) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            ElevatedCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .then(
+                        if (!s.latestInsight.isNullOrBlank()) {
+                            Modifier.clickable { isInsightExpanded = !isInsightExpanded }
+                        } else Modifier
+                    ),
+                colors = CardDefaults.elevatedCardColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                )
+            ) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            modifier = Modifier.fillMaxWidth()
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.weight(1f)
                         ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Info,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary
+                            Icon(
+                                imageVector = Icons.Default.Info,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                            Column {
+                                Text(
+                                    stringResource(R.string.latest_insight),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary
                                 )
-                                Column {
-                                    Text(
-                                        stringResource(R.string.latest_insight),
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
-                                    Text(
-                                        stringResource(R.string.insight_limit_hint),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = Color.Gray
-                                    )
-                                }
-                            }
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                IconButton(onClick = vm::requestNewInsight) {
-                                    Icon(
-                                        imageVector = Icons.Default.Refresh,
-                                        contentDescription = stringResource(R.string.request_new_insight),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                }
-                                Icon(
-                                    imageVector = if (isInsightExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary
+                                Text(
+                                    stringResource(R.string.insight_limit_hint),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color.Gray
                                 )
                             }
                         }
-                        if (s.insightLoading) {
-                            CircularProgressIndicator(
-                                modifier = Modifier
-                                    .size(24.dp)
-                                    .align(Alignment.CenterHorizontally)
-                            )
-                        } else {
-                            AnimatedVisibility(visible = isInsightExpanded) {
-                                s.latestInsight?.let { text ->
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .heightIn(max = 220.dp)
-                                            .verticalScroll(rememberScrollState())
-                                            .padding(top = 4.dp, bottom = 4.dp)
-                                    ) {
-                                        Text(
-                                            text = text,
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            color = MaterialTheme.colorScheme.onSecondaryContainer
-                                        )
-                                    }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(onClick = vm::requestNewInsight, enabled = !s.insightLoading) {
+                                Icon(
+                                    imageVector = Icons.Default.Refresh,
+                                    contentDescription = stringResource(R.string.request_new_insight),
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                            if (!s.latestInsight.isNullOrBlank()) {
+                                IconButton(onClick = { isInsightExpanded = !isInsightExpanded }) {
+                                    Icon(
+                                        imageVector = if (isInsightExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
                                 }
+                            }
+                        }
+                    }
+                    if (s.insightLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier
+                                .size(24.dp)
+                                .align(Alignment.CenterHorizontally)
+                        )
+                    } else if (!s.latestInsight.isNullOrBlank()) {
+                        AnimatedVisibility(visible = isInsightExpanded) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(max = 220.dp)
+                                    .verticalScroll(rememberScrollState())
+                                    .padding(top = 4.dp, bottom = 4.dp)
+                            ) {
+                                Text(
+                                    text = s.latestInsight!!,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                            }
+                        }
+                    } else {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = stringResource(R.string.no_insight_available),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f),
+                                modifier = Modifier.weight(1f)
+                            )
+                            TextButton(onClick = vm::requestNewInsight) {
+                                Text(
+                                    stringResource(R.string.get_latest_insight),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
                             }
                         }
                     }

@@ -103,6 +103,7 @@
     <string name="latest_insight">آخرین تحلیل هوش مصنوعی</string>
     <string name="get_latest_insight">دریافت تحلیل هوش مصنوعی</string>
     <string name="request_new_insight">درخواست تحلیل جدید</string>
+    <string name="no_insight_available">هنوز تحلیلی برای داده‌های شما ثبت نشده است.</string>
     <string name="insight_daily_limit_notice">درخواست تحلیل هوشمند ارسال شد. (محدودیت: ۳ درخواست در روز)</string>
     <string name="insight_limit_hint">محدودیت درخواست جدید: حداکثر ۳ بار در روز</string>
     <string name="submit_record">ثبت پایش سلامت</string>
