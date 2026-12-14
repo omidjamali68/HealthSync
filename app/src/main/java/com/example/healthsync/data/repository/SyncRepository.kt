@@ -9,9 +9,12 @@ import com.example.healthsync.data.local.SyncQueueDao
 import com.example.healthsync.data.remote.HealthApi
 import com.example.healthsync.domain.model.SyncPayload
 import com.example.healthsync.util.SessionManager
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -43,6 +46,11 @@ class SyncRepository @Inject constructor(
 
     suspend fun clearQueue() {
         queueDao.clearAll()
+    }
+
+    suspend fun clearAllData() = withContext(NonCancellable + Dispatchers.IO) {
+        queueDao.clearAll()
+        logDao.clearAll()
     }
 
     /**

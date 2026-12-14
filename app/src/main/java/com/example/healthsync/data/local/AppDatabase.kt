@@ -59,6 +59,9 @@ interface SyncLogDao {
 
     @Query("SELECT * FROM sync_log WHERE success = 1 ORDER BY timestamp DESC LIMIT 1")
     fun lastSuccess(): Flow<SyncLogEntity?>
+
+    @Query("DELETE FROM sync_log")
+    suspend fun clearAll()
 }
 
 @Database(

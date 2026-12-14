@@ -132,8 +132,12 @@ class DashboardViewModel @Inject constructor(
     }
 
     fun logout() {
+        viewModelScope.launch {
+            sync.clearAllData()
+        }
         sessionManager.clear()
         config.authToken = ""
+        config.lastSyncTimestamp = 0L
         config.onboardingComplete = false
         scheduler.cancel()
     }

@@ -1,12 +1,15 @@
 package com.example.healthsync.ui.settings
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.healthsync.data.local.SecureConfigStore
+import com.example.healthsync.data.repository.SyncRepository
 import com.example.healthsync.sync.SyncScheduler
 import com.example.healthsync.util.SessionManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 import androidx.appcompat.app.AppCompatDelegate
@@ -27,6 +30,7 @@ class SettingsViewModel @Inject constructor(
     private val config: SecureConfigStore,
     private val scheduler: SyncScheduler,
     private val sessionManager: SessionManager,
+    private val sync: SyncRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(
@@ -71,8 +75,12 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun logout() {
+        viewModelScope.launch {
+            sync.clearAllData()
+        }
         sessionManager.clear()
         config.authToken = ""
+        config.lastSyncTimestamp = 0L
         config.onboardingComplete = false
         // Stop the scheduler
         scheduler.cancel()
