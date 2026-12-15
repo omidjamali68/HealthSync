@@ -32,8 +32,10 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.FolderSpecial
+import androidx.compose.material.icons.filled.HealthAndSafety
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -82,6 +84,9 @@ private fun getCategoryIconAndColor(category: MedicalRecordCategory): Pair<Image
         MedicalRecordCategory.PRESCRIPTION -> Icons.Default.LocalPharmacy to Color(0xFF43A047)
         MedicalRecordCategory.SONOGRAPHY -> Icons.Default.Image to Color(0xFF8E24AA)
         MedicalRecordCategory.MRI -> Icons.Default.FolderSpecial to Color(0xFFFB8C00)
+        MedicalRecordCategory.ECHOCARDIOGRAPHY -> Icons.Default.Favorite to Color(0xFFE53935)
+        MedicalRecordCategory.ENDOSCOPY -> Icons.Default.Description to Color(0xFFD81B60)
+        MedicalRecordCategory.COLONOSCOPY -> Icons.Default.HealthAndSafety to Color(0xFF009688)
     }
 }
 

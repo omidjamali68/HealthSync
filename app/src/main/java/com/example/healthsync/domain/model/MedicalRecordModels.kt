@@ -65,7 +65,10 @@ enum class MedicalRecordCategory(val value: Int, val title: String) {
     LAB(2, "آزمایش"),
     PRESCRIPTION(3, "نسخه"),
     SONOGRAPHY(4, "سونوگرافی"),
-    MRI(5, "ام آر آی(MRI)");
+    MRI(5, "ام آر آی(MRI)"),
+    ECHOCARDIOGRAPHY(6, "اکوکاردیوگرافی"),
+    ENDOSCOPY(7, "اندوسکوپی"),
+    COLONOSCOPY(8, "کولونوسکوپی");
 
     companion object {
         fun fromValue(value: Int): MedicalRecordCategory {
