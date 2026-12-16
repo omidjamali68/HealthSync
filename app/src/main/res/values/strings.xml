@@ -82,6 +82,9 @@
     <string name="auth_token">توکن امنیتی (Auth token)</string>
     <string name="device_id">شناسه دستگاه</string>
     <string name="sync_interval">بازه همگام‌سازی (دقیقه، حداقل ۱۵)</string>
+    <string name="max_file_size_mb">حداکثر حجم فایل بارگذاری (مگابایت)</string>
+    <string name="file_size_exceeded_single">حجم فایل «%1$s» بیشتر از حد مجاز (%2$d مگابایت) است.</string>
+    <string name="file_size_exceeded_multiple">حجم %1$d فایل انتخاب شده بیشتر از حد مجاز (%2$d مگابایت) است.</string>
     <string name="save">ذخیره</string>
     <string name="save_continue">ذخیره و ادامه</string>
     <string name="language_selection">زبان</string>

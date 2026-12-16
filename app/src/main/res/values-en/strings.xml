@@ -82,6 +82,9 @@
     <string name="auth_token">Auth token</string>
     <string name="device_id">Device ID</string>
     <string name="sync_interval">Sync interval (minutes, min 15)</string>
+    <string name="max_file_size_mb">Max upload file size (MB)</string>
+    <string name="file_size_exceeded_single">File "%1$s" exceeds maximum allowed size (%2$d MB).</string>
+    <string name="file_size_exceeded_multiple">%1$d selected files exceed maximum allowed size (%2$d MB).</string>
     <string name="save">Save</string>
     <string name="save_continue">Save &amp; continue</string>
     <string name="language_selection">Language</string>

@@ -1,8 +1,11 @@
 package com.example.healthsync.ui.medicalrecord
 
+import android.content.Context
 import android.net.Uri
+import android.provider.OpenableColumns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.healthsync.data.local.SecureConfigStore
 import com.example.healthsync.data.repository.MedicalRecordRepository
 import com.example.healthsync.domain.model.*
 import com.example.healthsync.util.DateUtils
@@ -56,7 +59,8 @@ data class MedicalRecordUiState(
 
 @HiltViewModel
 class MedicalRecordViewModel @Inject constructor(
-    private val repository: MedicalRecordRepository
+    private val repository: MedicalRecordRepository,
+    private val config: SecureConfigStore
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(MedicalRecordUiState())
@@ -167,9 +171,95 @@ class MedicalRecordViewModel @Inject constructor(
         _state.value = _state.value.copy(formCenterName = center)
     }
 
-    fun addSelectedFiles(uris: List<Uri>) {
+    fun addSelectedFiles(context: Context, uris: List<Uri>) {
+        val maxMb = config.maxFileSizeMb
+        if (maxMb <= 0) {
+            val current = _state.value.selectedFileUris
+            _state.value = _state.value.copy(selectedFileUris = current + uris)
+            return
+        }
+
+        val maxBytes = maxMb * 1024L * 1024L
+        val validUris = mutableListOf<Uri>()
+        val rejectedFileNames = mutableListOf<String>()
+
+        for (uri in uris) {
+            val fileSize = getFileSize(context, uri)
+            if (fileSize > maxBytes) {
+                rejectedFileNames.add(getFileName(context, uri))
+            } else {
+                validUris.add(uri)
+            }
+        }
+
         val current = _state.value.selectedFileUris
-        _state.value = _state.value.copy(selectedFileUris = current + uris)
+        val updatedUris = current + validUris
+
+        if (rejectedFileNames.isNotEmpty()) {
+            val msg = if (rejectedFileNames.size == 1) {
+                context.getString(
+                    com.example.healthsync.R.string.file_size_exceeded_single,
+                    rejectedFileNames.first(),
+                    maxMb
+                )
+            } else {
+                context.getString(
+                    com.example.healthsync.R.string.file_size_exceeded_multiple,
+                    rejectedFileNames.size,
+                    maxMb
+                )
+            }
+            _state.value = _state.value.copy(
+                selectedFileUris = updatedUris,
+                message = msg,
+                isSuccessMessage = false
+            )
+        } else {
+            _state.value = _state.value.copy(selectedFileUris = updatedUris)
+        }
+    }
+
+    private fun getFileSize(context: Context, uri: Uri): Long {
+        var size = 0L
+        try {
+            context.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { cursor ->
+                val sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE)
+                if (sizeIndex != -1 && cursor.moveToFirst()) {
+                    size = cursor.getLong(sizeIndex)
+                }
+            }
+        } catch (_: Exception) {}
+
+        if (size <= 0L) {
+            try {
+                context.contentResolver.openAssetFileDescriptor(uri, "r")?.use { afd ->
+                    size = afd.length
+                }
+            } catch (_: Exception) {}
+        }
+        return size
+    }
+
+    private fun getFileName(context: Context, uri: Uri): String {
+        var name: String? = null
+        if (uri.scheme == "content") {
+            try {
+                context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+                    val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                    if (index != -1 && cursor.moveToFirst()) {
+                        name = cursor.getString(index)
+                    }
+                }
+            } catch (_: Exception) {}
+        }
+        if (name == null) {
+            val path = uri.path
+            val cut = path?.lastIndexOf('/')
+            if (path != null && cut != null && cut != -1) {
+                name = path.substring(cut + 1)
+            }
+        }
+        return name ?: "file"
     }
 
     fun removeSelectedFile(uri: Uri) {

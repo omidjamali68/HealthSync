@@ -96,6 +96,19 @@ fun SettingsScreen(
                 shape = MaterialTheme.shapes.medium
             )
 
+            // Max File Upload Size field (Admin only)
+            if (s.isAdmin) {
+                OutlinedTextField(
+                    value = s.maxFileSizeMb,
+                    onValueChange = vm::setMaxFileSizeMb,
+                    label = { Text(stringResource(R.string.max_file_size_mb)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.medium
+                )
+            }
+
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
             // Language Selection Section with clear current selection indicator

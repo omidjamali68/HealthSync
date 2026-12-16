@@ -67,6 +67,10 @@ class SecureConfigStore @Inject constructor(
         get() = prefs.getLong(KEY_LAST_SYNC, 0L)
         set(value) = prefs.edit().putLong(KEY_LAST_SYNC, value).apply()
 
+    var maxFileSizeMb: Int
+        get() = prefs.getInt(KEY_MAX_FILE_SIZE_MB, 10)
+        set(value) = prefs.edit().putInt(KEY_MAX_FILE_SIZE_MB, value.coerceAtLeast(0)).apply()
+
     fun isConfigured(): Boolean =
         baseUrl.isNotBlank() && authToken.isNotBlank() && deviceId.isNotBlank()
 
@@ -78,5 +82,6 @@ class SecureConfigStore @Inject constructor(
         const val KEY_DEVICE_ID = "device_id"
         const val KEY_ONBOARDED = "onboarded"
         const val KEY_LAST_SYNC = "last_sync_timestamp"
+        const val KEY_MAX_FILE_SIZE_MB = "max_file_size_mb"
     }
 }

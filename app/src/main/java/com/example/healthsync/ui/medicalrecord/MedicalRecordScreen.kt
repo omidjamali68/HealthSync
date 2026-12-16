@@ -513,6 +513,7 @@ fun MedicalRecordScreen(
     vm: MedicalRecordViewModel = hiltViewModel()
 ) {
     val s by vm.state.collectAsState()
+    val context = LocalContext.current
     val isPersian = DateUtils.isPersianMode()
     val snackbarHostState = remember { SnackbarHostState() }
     var deleteConfirmRecordId by remember { mutableStateOf<String?>(null) }
@@ -521,7 +522,7 @@ fun MedicalRecordScreen(
         contract = ActivityResultContracts.GetMultipleContents()
     ) { uris ->
         if (uris.isNotEmpty()) {
-            vm.addSelectedFiles(uris)
+            vm.addSelectedFiles(context, uris)
         }
     }
 

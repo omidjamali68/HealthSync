@@ -21,8 +21,10 @@ data class SettingsUiState(
     val token: String = "",
     val deviceId: String = "",
     val intervalMinutes: String = "15",
+    val maxFileSizeMb: String = "10",
     val isSaved: Boolean = false,
     val language: String = "fa",
+    val isAdmin: Boolean = false,
 )
 
 @HiltViewModel
@@ -40,16 +42,27 @@ class SettingsViewModel @Inject constructor(
             token = config.authToken,
             deviceId = config.deviceId,
             intervalMinutes = config.syncIntervalMinutes.toString(),
+            maxFileSizeMb = config.maxFileSizeMb.toString(),
             language = AppCompatDelegate.getApplicationLocales().toLanguageTags().let { if (it.isEmpty()) "fa" else it },
+            isAdmin = sessionManager.isAdmin(),
         )
     )
     val state = _state.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            sessionManager.isAdminFlow.collect { isAdmin ->
+                _state.value = _state.value.copy(isAdmin = isAdmin)
+            }
+        }
+    }
 
     fun setBaseUrl(v: String) { _state.value = _state.value.copy(baseUrl = v, isSaved = false) }
     fun setIngestPath(v: String) { _state.value = _state.value.copy(ingestPath = v, isSaved = false) }
     fun setToken(v: String) { _state.value = _state.value.copy(token = v, isSaved = false) }
     fun setDeviceId(v: String) { _state.value = _state.value.copy(deviceId = v, isSaved = false) }
     fun setInterval(v: String) { _state.value = _state.value.copy(intervalMinutes = v.filter(Char::isDigit), isSaved = false) }
+    fun setMaxFileSizeMb(v: String) { _state.value = _state.value.copy(maxFileSizeMb = v.filter(Char::isDigit), isSaved = false) }
     fun setLanguage(lang: String) {
         _state.value = _state.value.copy(language = lang)
         val appLocale: LocaleListCompat = LocaleListCompat.forLanguageTags(lang)
@@ -63,6 +76,9 @@ class SettingsViewModel @Inject constructor(
         config.authToken = s.token.trim()
         config.deviceId = s.deviceId.trim().ifBlank { config.deviceId }
         config.syncIntervalMinutes = s.intervalMinutes.toLongOrNull()?.coerceAtLeast(15) ?: 15
+        if (s.isAdmin) {
+            config.maxFileSizeMb = s.maxFileSizeMb.toIntOrNull()?.coerceAtLeast(0) ?: 10
+        }
         config.onboardingComplete = true
         
         // Ensure session manager is also in sync if token was manually changed
