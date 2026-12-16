@@ -24,12 +24,9 @@ class HealthSyncApp : Application(), Configuration.Provider {
         super.onCreate()
         syncScheduler.ensureScheduled()
 
-        // Set default locale to Persian if not already set by user
-        // We use a simple check to see if we've ever set it before
-        val prefs = getSharedPreferences("app_settings", MODE_PRIVATE)
-        if (!prefs.contains("locale_set")) {
+        // Default application locale to Persian ("fa") if no per-app locale has been selected
+        if (AppCompatDelegate.getApplicationLocales().isEmpty) {
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("fa"))
-            prefs.edit().putBoolean("locale_set", true).apply()
         }
     }
 }

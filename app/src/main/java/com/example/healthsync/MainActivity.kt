@@ -1,6 +1,5 @@
 package com.example.healthsync
 
-import android.content.Context
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
@@ -32,11 +31,9 @@ class MainActivity : AppCompatActivity() {
     lateinit var sessionManager: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Force Persian on first run if no preference is saved
-        val prefs = getSharedPreferences("app_settings", Context.MODE_PRIVATE)
-        if (!prefs.contains("locale_set")) {
+        // Ensure Persian ("fa") is set as default locale if no per-app locale is selected
+        if (AppCompatDelegate.getApplicationLocales().isEmpty) {
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("fa"))
-            prefs.edit().putBoolean("locale_set", true).apply()
         }
 
         super.onCreate(savedInstanceState)
@@ -46,9 +43,9 @@ class MainActivity : AppCompatActivity() {
 
             val appLocales = AppCompatDelegate.getApplicationLocales()
             val currentLocale = if (!appLocales.isEmpty) {
-                appLocales[0] ?: Locale.getDefault()
+                appLocales[0] ?: Locale.forLanguageTag("fa")
             } else {
-                Locale.getDefault()
+                Locale.forLanguageTag("fa")
             }
 
             val isRtl = currentLocale.language == "fa"
