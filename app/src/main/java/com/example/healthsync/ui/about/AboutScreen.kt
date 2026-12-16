@@ -1,5 +1,6 @@
 package com.example.healthsync.ui.about
 
+import com.example.healthsync.BuildConfig
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -287,7 +288,7 @@ fun AboutScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "version 1.0.0 - TebData",
+                        text = "version ${BuildConfig.VERSION_NAME} - TebData",
                         style = MaterialTheme.typography.bodySmall.copy(
                             fontSize = 13.sp,
                             color = Color(0xFF9CA3AF)
