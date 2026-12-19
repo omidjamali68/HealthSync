@@ -14,6 +14,7 @@ import com.example.healthsync.ui.onboarding.OnboardingScreen
 import com.example.healthsync.ui.permissions.PermissionsScreen
 import com.example.healthsync.ui.profile.ProfileScreen
 import com.example.healthsync.ui.settings.SettingsScreen
+import com.example.healthsync.ui.sync.SyncScreen
 
 object Routes {
     const val AUTH = "auth"
@@ -21,6 +22,7 @@ object Routes {
     const val PERMISSIONS = "permissions"
     const val SETTINGS = "settings"
     const val DASHBOARD = "dashboard"
+    const val SYNC = "sync"
     const val HEALTH_RECORD = "health_record"
     const val MEDICAL_RECORD = "medical_record"
     const val PROFILE = "profile"
@@ -79,6 +81,29 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
                 onOpenHealthProfile = { navController.navigate(Routes.HEALTH_PROFILE) },
                 onNavigateToRoute = { targetRoute ->
                     if (targetRoute != Routes.DASHBOARD) {
+                        navController.navigate(targetRoute) {
+                            popUpTo(Routes.DASHBOARD) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                },
+                onLogout = {
+                    navController.navigate(Routes.ONBOARDING) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable(Routes.SYNC) {
+            SyncScreen(
+                onBack = { navController.popBackStack() },
+                onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                onOpenPermissions = { navController.navigate(Routes.PERMISSIONS) },
+                onOpenProfile = { navController.navigate(Routes.PROFILE) },
+                onOpenHealthProfile = { navController.navigate(Routes.HEALTH_PROFILE) },
+                onNavigateToRoute = { targetRoute ->
+                    if (targetRoute != Routes.SYNC) {
                         navController.navigate(targetRoute) {
                             popUpTo(Routes.DASHBOARD) { saveState = true }
                             launchSingleTop = true

@@ -22,7 +22,7 @@ android {
         minSdk = 29
         targetSdk = 37
         versionCode = 2
-        versionName = "2.0.0"
+        versionName = "2.1.0"
 
         buildConfigField(
             "String", "DEFAULT_BASE_URL",

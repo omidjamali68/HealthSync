@@ -35,4 +35,8 @@ object ApiConfig {
     const val FILES_INTERPRETATION = "api/files"
     const val FILES_ENTITY_ID = "api/files/entity-id"
     const val FILES = "api/files"
+
+    // Dashboard endpoints
+    const val DASHBOARD_SUMMARY = "api/dashboards/summary"
+    const val MEDICAL_SUMMARY = "api/medical-summary"
 }

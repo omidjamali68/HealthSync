@@ -7,6 +7,7 @@ import com.example.healthsync.data.remote.AuthInterceptor
 import com.example.healthsync.data.local.AppDatabase
 import com.example.healthsync.data.local.SyncLogDao
 import com.example.healthsync.data.local.SyncQueueDao
+import com.example.healthsync.data.remote.DashboardApi
 import com.example.healthsync.data.remote.HealthApi
 import com.example.healthsync.data.remote.MedicalRecordApi
 import com.example.healthsync.util.ApiConfig
@@ -64,6 +65,9 @@ object AppModule {
 
     @Provides @Singleton
     fun provideMedicalRecordApi(retrofit: Retrofit): MedicalRecordApi = retrofit.create(MedicalRecordApi::class.java)
+
+    @Provides @Singleton
+    fun provideDashboardApi(retrofit: Retrofit): DashboardApi = retrofit.create(DashboardApi::class.java)
 
     @Provides @Singleton
     fun provideDatabase(@ApplicationContext context: Context): AppDatabase =

@@ -2,7 +2,6 @@ package com.example.healthsync.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -10,23 +9,20 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.GroupAdd
 import androidx.compose.material.icons.filled.HeadsetMic
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.NotificationsNone
-import androidx.compose.material.icons.filled.OutlinedFlag
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayCircleOutline
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,6 +59,7 @@ fun AppDrawer(
     onNavigateToProfile: () -> Unit,
     onNavigateToHealthProfile: () -> Unit,
     onNavigateToPermissions: () -> Unit,
+    onNavigateToSync: () -> Unit = {},
     onNavigateToSettings: () -> Unit,
     onNavigateToAbout: () -> Unit = {},
     onLogout: () -> Unit,
@@ -89,6 +86,11 @@ fun AppDrawer(
             title = "دسترسی‌ها",
             icon = Icons.Default.Shield,
             onClick = onNavigateToPermissions
+        ),
+        DrawerMenuItem(
+            title = "همگام‌سازی",
+            icon = Icons.Default.Sync,
+            onClick = onNavigateToSync
         ),
         DrawerMenuItem(
             title = "تنظیمات",
