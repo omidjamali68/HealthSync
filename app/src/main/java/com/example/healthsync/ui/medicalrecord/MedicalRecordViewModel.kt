@@ -469,9 +469,17 @@ class MedicalRecordViewModel @Inject constructor(
                 activeFileId = fileId
             )
             repository.getFileInterpretation(fileId).onSuccess { text ->
+                val updatedRecords = _state.value.records.map { rec ->
+                    if (rec.files.any { it.id == fileId }) {
+                        rec.copy(files = rec.files.map { f ->
+                            if (f.id == fileId) f.copy(interpretation = text) else f
+                        })
+                    } else rec
+                }
                 _state.value = _state.value.copy(
                     interpretationLoading = false,
-                    activeFileInterpretation = text
+                    activeFileInterpretation = text,
+                    records = updatedRecords
                 )
             }.onFailure { ex ->
                 _state.value = _state.value.copy(
@@ -489,9 +497,17 @@ class MedicalRecordViewModel @Inject constructor(
                 activeFileId = fileId
             )
             repository.interpretFile(fileId, force = true).onSuccess { text ->
+                val updatedRecords = _state.value.records.map { rec ->
+                    if (rec.files.any { it.id == fileId }) {
+                        rec.copy(files = rec.files.map { f ->
+                            if (f.id == fileId) f.copy(interpretation = text) else f
+                        })
+                    } else rec
+                }
                 _state.value = _state.value.copy(
                     interpretationLoading = false,
-                    activeFileInterpretation = text
+                    activeFileInterpretation = text,
+                    records = updatedRecords
                 )
             }.onFailure { ex ->
                 _state.value = _state.value.copy(
@@ -506,15 +522,31 @@ class MedicalRecordViewModel @Inject constructor(
         get() = repository.baseUrl
 
     fun openFileInterpretationModal(fileId: String, fileName: String) {
-        _state.value = _state.value.copy(
-            showInterpretationModal = true,
-            modalFileId = fileId,
-            modalFileName = fileName,
-            activeFileId = fileId,
-            activeFileInterpretation = null,
-            interpretationLoading = true
-        )
-        getFileInterpretation(fileId)
+        val existingInterpretation = _state.value.records
+            .flatMap { it.files }
+            .firstOrNull { it.id == fileId }
+            ?.interpretation
+
+        if (!existingInterpretation.isNullOrBlank()) {
+            _state.value = _state.value.copy(
+                showInterpretationModal = true,
+                modalFileId = fileId,
+                modalFileName = fileName,
+                activeFileId = fileId,
+                activeFileInterpretation = existingInterpretation,
+                interpretationLoading = false
+            )
+        } else {
+            _state.value = _state.value.copy(
+                showInterpretationModal = true,
+                modalFileId = fileId,
+                modalFileName = fileName,
+                activeFileId = fileId,
+                activeFileInterpretation = null,
+                interpretationLoading = true
+            )
+            getFileInterpretation(fileId)
+        }
     }
 
     fun closeFileInterpretationModal() {

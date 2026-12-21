@@ -145,6 +145,11 @@
     <string name="interpret_file">تحلیل فایل با هوش مصنوعی</string>
     <string name="re_interpret_file">تحلیل مجدد</string>
     <string name="file_interpretation_title">نتیجه تحلیل هوشمند فایل</string>
+    <string name="smart_file_interpretation">تفسیر هوشمند فایل</string>
+    <string name="analyzing_file">در حال بررسی فایل…</string>
+    <string name="view_interpretation_result">مشاهده نتیجه تفسیر</string>
+    <string name="ai_smart_analysis_title">تحلیل هوشمند با هوش مصنوعی</string>
+    <string name="ai_smart_analysis_subtitle">فایل پزشکی خود را با کمک هوش مصنوعی بررسی کنید.</string>
     <string name="delete_medical_record_confirm">آیا از حذف این پرونده پزشکی اطمینان دارید؟</string>
     <string name="search_placeholder">جستجو در عنوان یا توضیحات…</string>
     <string name="all_categories">همه دسته‌بندی‌ها</string>
