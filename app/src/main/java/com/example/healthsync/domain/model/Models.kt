@@ -71,5 +71,21 @@ data class SyncPayload(
     val sleep: List<SleepSession>,
 )
 
+/** Internal domain container for health metrics before packaging into API SyncPayload */
+data class HealthDataBatch(
+    val steps: List<StepRecord> = emptyList(),
+    val heartRate: List<HeartRateSample> = emptyList(),
+    val restingHeartRate: List<RestingHeartRateSample> = emptyList(),
+    val bloodPressure: List<BloodPressureSample> = emptyList(),
+    val bloodOxygen: List<BloodOxygenSample> = emptyList(),
+    val sleep: List<SleepSession> = emptyList(),
+) {
+    fun isEmpty(): Boolean =
+        steps.isEmpty() && heartRate.isEmpty() && restingHeartRate.isEmpty() &&
+                bloodPressure.isEmpty() && bloodOxygen.isEmpty() && sleep.isEmpty()
+
+    fun isNotEmpty(): Boolean = !isEmpty()
+}
+
 @Serializable
 data class IngestResponse(val accepted: Boolean = true, val message: String? = null)
