@@ -1,5 +1,5 @@
 -keepattributes *Annotation*, InnerClasses
 -dontwarn kotlinx.serialization.**
--keep,includedescriptorclasses class com.example.healthsync.**$$serializer { *; }
--keepclassmembers class com.example.healthsync.** { *** Companion; }
--keepclasseswithmembers class com.example.healthsync.** { kotlinx.serialization.KSerializer serializer(...); }
+-keep,includedescriptorclasses class ir.tebdata.mobile.**$$serializer { *; }
+-keepclassmembers class ir.tebdata.mobile.** { *** Companion; }
+-keepclasseswithmembers class ir.tebdata.mobile.** { kotlinx.serialization.KSerializer serializer(...); }

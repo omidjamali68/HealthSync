@@ -14,7 +14,7 @@ val localProps = Properties().apply {
 }
 
 android {
-    namespace = "com.example.healthsync"
+    namespace = "ir.tebdata.mobile"
     compileSdk = 37
 
     defaultConfig {
