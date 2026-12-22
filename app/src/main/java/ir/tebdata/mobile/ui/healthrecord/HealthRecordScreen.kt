@@ -92,7 +92,7 @@ fun HealthRecordScreen(
     val s by vm.state.collectAsState()
     val isPersian = DateUtils.isPersianMode()
     val snackbarHostState = remember { SnackbarHostState() }
-    var isInsightExpanded by remember { mutableStateOf(true) }
+    var isInsightExpanded by remember { mutableStateOf(false) }
 
     LaunchedEffect(s.message) {
         s.message?.let { msg ->
@@ -1048,18 +1048,26 @@ private fun RecordItemCard(
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = onShowDetail) {
+                IconButton(
+                    onClick = onShowDetail,
+                    modifier = Modifier.size(32.dp)
+                ) {
                     Icon(
                         imageVector = Icons.Default.Edit,
                         contentDescription = "ویرایش",
-                        tint = MaterialTheme.colorScheme.primary
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp)
                     )
                 }
-                IconButton(onClick = { showDeleteConfirm = true }) {
+                IconButton(
+                    onClick = { showDeleteConfirm = true },
+                    modifier = Modifier.size(32.dp)
+                ) {
                     Icon(
                         imageVector = Icons.Default.Delete,
                         contentDescription = "حذف",
-                        tint = Color(0xFFC62828)
+                        tint = Color(0xFFC62828),
+                        modifier = Modifier.size(18.dp)
                     )
                 }
             }

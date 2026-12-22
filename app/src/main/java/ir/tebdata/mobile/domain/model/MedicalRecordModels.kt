@@ -9,8 +9,11 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonPrimitive
 
 object FlexibleStringSerializer : KSerializer<String> {
     override val descriptor: SerialDescriptor =
@@ -110,6 +113,22 @@ data class MedicalRecordDto(
 )
 
 @Serializable
+data class MedicalRecordFileInterpretationDto(
+    @SerialName("text")
+    @Serializable(with = FlexibleNullableStringSerializer::class)
+    val text: String? = null,
+    @SerialName("attentionSummary")
+    @Serializable(with = FlexibleNullableStringSerializer::class)
+    val attentionSummary: String? = null,
+    @SerialName("attentionSeverity")
+    @Serializable(with = FlexibleNullableStringSerializer::class)
+    val attentionSeverity: String? = null,
+    @SerialName("updatedAtUtc")
+    @Serializable(with = FlexibleNullableStringSerializer::class)
+    val updatedAtUtc: String? = null
+)
+
+@Serializable
 data class MedicalRecordFileDto(
     @SerialName("id")
     @Serializable(with = FlexibleStringSerializer::class)
@@ -132,9 +151,25 @@ data class MedicalRecordFileDto(
     @SerialName("fileSize")
     val fileSize: Long = 0L,
     @SerialName("interpretation")
-    @Serializable(with = FlexibleNullableStringSerializer::class)
-    val interpretation: String? = null
-)
+    val interpretationElement: JsonElement? = null
+) {
+    val interpretationText: String?
+        get() {
+            val elem = interpretationElement ?: return null
+            if (elem is JsonPrimitive) {
+                return elem.contentOrNull
+            }
+            if (elem is JsonObject) {
+                return elem["text"]?.jsonPrimitive?.contentOrNull
+                    ?: elem["interpretation"]?.jsonPrimitive?.contentOrNull
+                    ?: elem["content"]?.jsonPrimitive?.contentOrNull
+            }
+            return null
+        }
+
+    val interpretation: String?
+        get() = interpretationText
+}
 
 @Serializable
 data class CreateResponseDto(

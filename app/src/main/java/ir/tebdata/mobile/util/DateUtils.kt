@@ -164,6 +164,12 @@ object DateUtils {
         return formatZonedDateTime(zdt, isPersian, includeTime = hasTime)
     }
 
+    fun formatIsoDate(isoString: String, isPersian: Boolean = isPersianMode()): String {
+        if (isoString.isBlank()) return ""
+        val zdt = parseIsoToZonedDateTime(isoString) ?: return if (isPersian) isoString.toPersianDigits() else isoString
+        return formatZonedDateTime(zdt, isPersian, includeTime = false)
+    }
+
     fun parseIsoToZonedDateTime(isoString: String): ZonedDateTime? {
         val clean = isoString.trim()
         if (clean.isBlank()) return null

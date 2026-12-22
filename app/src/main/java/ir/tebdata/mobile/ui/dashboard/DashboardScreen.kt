@@ -382,7 +382,7 @@ private fun AttentionItemRow(
     }
 
     val isPersian = DateUtils.isPersianMode()
-    val formattedDate = item.recordDate?.let { DateUtils.formatIsoDateTime(it, isPersian) } ?: ""
+    val formattedDate = item.recordDate?.let { DateUtils.formatIsoDate(it, isPersian) } ?: ""
 
     Surface(
         modifier = Modifier
@@ -722,7 +722,7 @@ private fun LatestMedicalRecordsCard(
                                             fontWeight = FontWeight.Bold,
                                             color = Color(0xFF1E293B)
                                         )
-                                        val dateFormatted = item.recordDate?.let { DateUtils.formatIsoDateTime(it, isPersian) } ?: ""
+                                        val dateFormatted = item.recordDate?.let { DateUtils.formatIsoDate(it, isPersian) } ?: ""
                                         if (dateFormatted.isNotBlank()) {
                                             Text(
                                                 text = dateFormatted,

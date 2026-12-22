@@ -10,9 +10,12 @@ import ir.tebdata.mobile.data.repository.MedicalRecordRepository
 import ir.tebdata.mobile.domain.model.*
 import ir.tebdata.mobile.util.DateUtils
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.JsonPrimitive
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
@@ -334,8 +337,8 @@ class MedicalRecordViewModel @Inject constructor(
         if (rawDate.isNullOrBlank()) return ""
         val isPersian = DateUtils.isPersianMode()
         if (rawDate.contains("/") && !rawDate.contains("-")) return rawDate
-        val formatted = DateUtils.formatIsoDateTime(rawDate, isPersian = isPersian)
-        return formatted.split(" ").firstOrNull() ?: rawDate
+        val formatted = DateUtils.formatIsoDate(rawDate, isPersian = isPersian)
+        return formatted
     }
 
     fun clearForm() {
@@ -472,7 +475,7 @@ class MedicalRecordViewModel @Inject constructor(
                 val updatedRecords = _state.value.records.map { rec ->
                     if (rec.files.any { it.id == fileId }) {
                         rec.copy(files = rec.files.map { f ->
-                            if (f.id == fileId) f.copy(interpretation = text) else f
+                            if (f.id == fileId) f.copy(interpretationElement = JsonPrimitive(text)) else f
                         })
                     } else rec
                 }
@@ -500,7 +503,7 @@ class MedicalRecordViewModel @Inject constructor(
                 val updatedRecords = _state.value.records.map { rec ->
                     if (rec.files.any { it.id == fileId }) {
                         rec.copy(files = rec.files.map { f ->
-                            if (f.id == fileId) f.copy(interpretation = text) else f
+                            if (f.id == fileId) f.copy(interpretationElement = JsonPrimitive(text)) else f
                         })
                     } else rec
                 }

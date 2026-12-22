@@ -6,7 +6,7 @@ package ir.tebdata.mobile.util
  */
 object ApiConfig {
     // Change this to your server's base URL
-    const val DEFAULT_BASE_URL = "https://api.teb-data.ir"
+    const val DEFAULT_BASE_URL = "https://api.tebdata.ir"
 
     // Ingest endpoint path
     const val DEFAULT_INGEST_PATH = "api/health-syncs"

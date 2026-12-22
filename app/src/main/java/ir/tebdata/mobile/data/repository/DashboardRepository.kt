@@ -6,6 +6,8 @@ import ir.tebdata.mobile.data.remote.DashboardApi
 import ir.tebdata.mobile.domain.model.DashboardAttentionItemDto
 import ir.tebdata.mobile.domain.model.DashboardSummaryDto
 import ir.tebdata.mobile.util.ApiConfig
+import ir.tebdata.mobile.util.DateUtils
+import java.time.ZonedDateTime
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -19,18 +21,21 @@ class DashboardRepository @Inject constructor(
 
     suspend fun getDashboardSummary(): Result<DashboardSummaryDto> {
         return try {
-            val url = "$baseUrl/${ApiConfig.DASHBOARD_SUMMARY}"
+            val url = "$baseUrl/${ApiConfig.DASHBOARD_SUMMARY}?months=12"
             Log.d("DashboardRepo", "getDashboardSummary URL: $url")
             val response = api.getDashboardSummary(url)
             if (response.isSuccessful) {
                 val body = response.body()
                 if (body != null && body.isSuccess && body.data != null) {
                     var summary = body.data
-                    if (summary.attentionItems.isNullOrEmpty()) {
+                    val filteredAttentionItems = summary.attentionItems?.filter { item ->
+                        isWithinLast12Months(item.recordDate ?: item.updatedAtUtc)
+                    }
+                    if (filteredAttentionItems.isNullOrEmpty()) {
                         val attentionItems = loadAttentionItems()
-                        if (attentionItems.isNotEmpty()) {
-                            summary = summary.copy(attentionItems = attentionItems)
-                        }
+                        summary = summary.copy(attentionItems = attentionItems.ifEmpty { null })
+                    } else {
+                        summary = summary.copy(attentionItems = filteredAttentionItems)
                     }
                     Result.success(summary)
                 } else {
@@ -54,7 +59,7 @@ class DashboardRepository @Inject constructor(
 
     private suspend fun loadAttentionItems(): List<DashboardAttentionItemDto> {
         return try {
-            val url = "$baseUrl/${ApiConfig.MEDICAL_SUMMARY}"
+            val url = "$baseUrl/${ApiConfig.MEDICAL_SUMMARY}?months=12"
             Log.d("DashboardRepo", "loadAttentionItems URL: $url")
             val response = api.getMedicalSummary(url)
             if (response.isSuccessful) {
@@ -65,9 +70,10 @@ class DashboardRepository @Inject constructor(
                         record.fileInterpretations.map { file ->
                             Triple(record, file, record.recordDate)
                         }
-                    }.filter { (_, file, _) ->
+                    }.filter { (_, file, recordDate) ->
                         !file.attentionSeverity.isNullOrBlank() &&
-                                !file.attentionSummary.isNullOrBlank()
+                                !file.attentionSummary.isNullOrBlank() &&
+                                isWithinLast12Months(recordDate ?: file.updatedAtUtc)
                     }.groupBy { (record, file, _) ->
                         val fileNameExt = "${file.fileName ?: ""}${file.extension ?: ""}".trim().lowercase()
                         record.id to fileNameExt
@@ -97,6 +103,13 @@ class DashboardRepository @Inject constructor(
             Log.e("DashboardRepo", "loadAttentionItems error", e)
             emptyList()
         }
+    }
+
+    private fun isWithinLast12Months(dateStr: String?): Boolean {
+        if (dateStr.isNullOrBlank()) return true
+        val zdt = DateUtils.parseIsoToZonedDateTime(dateStr) ?: return true
+        val cutoff = ZonedDateTime.now().minusMonths(12)
+        return zdt.isAfter(cutoff) || zdt.isEqual(cutoff)
     }
 
     private fun getSeverityRank(severity: String?): Int {

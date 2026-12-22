@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -648,6 +649,7 @@ fun MedicalRecordScreen(
                 0 -> MedicalRecordListSection(
                     state = s,
                     isPersian = isPersian,
+                    baseUrl = vm.baseUrl,
                     onSearchQueryChange = vm::setSearchQuery,
                     onCategorySelect = vm::setSelectedCategory,
                     onFilterDateChange = vm::setFilterDateQuery,
@@ -687,6 +689,7 @@ fun MedicalRecordScreen(
 private fun MedicalRecordListSection(
     state: MedicalRecordUiState,
     isPersian: Boolean,
+    baseUrl: String,
     onSearchQueryChange: (String) -> Unit,
     onCategorySelect: (MedicalRecordCategory?) -> Unit,
     onFilterDateChange: (String) -> Unit,
@@ -948,13 +951,14 @@ private fun MedicalRecordListSection(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                items(state.records, key = { it.id }) { record ->
+                items(items = state.records, key = { it.id }) { record ->
                     MedicalRecordItemCard(
                         record = record,
                         isPersian = isPersian,
                         activeFileId = state.activeFileId,
                         activeInterpretation = state.activeFileInterpretation,
                         interpretationLoading = state.interpretationLoading,
+                        baseUrl = baseUrl,
                         onDetailClick = { onSelectDetail(record) },
                         onEditClick = { onEditRecord(record) },
                         onDeleteClick = { onDeleteRecord(record.id) },
@@ -1005,6 +1009,7 @@ private fun MedicalRecordItemCard(
     activeFileId: String?,
     activeInterpretation: String?,
     interpretationLoading: Boolean,
+    baseUrl: String,
     onDetailClick: () -> Unit,
     onEditClick: () -> Unit,
     onDeleteClick: () -> Unit,
@@ -1012,12 +1017,14 @@ private fun MedicalRecordItemCard(
 ) {
     val category = MedicalRecordCategory.fromValue(record.category)
     val (icon, color) = getCategoryIconAndColor(category)
+    val context = LocalContext.current
+    var isFilesExpanded by remember { mutableStateOf(false) }
 
     ElevatedCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onDetailClick() },
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
     ) {
@@ -1025,19 +1032,20 @@ private fun MedicalRecordItemCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Header Row: Medical Category Icon Circle & Title/Subtitle
+            // Top Header: Medical Category Icon Avatar, Title, Category Badge & Date on Right; Action Buttons on Left
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.Top
             ) {
+                // Right Side (RTL): Icon Avatar + Title & Category/Date
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.weight(1f)
                 ) {
                     Surface(
-                        color = Color(0xFFE0F7FA),
+                        color = Color(0xFFE3F2FD),
                         shape = CircleShape,
                         modifier = Modifier.size(44.dp)
                     ) {
@@ -1045,12 +1053,12 @@ private fun MedicalRecordItemCard(
                             Icon(
                                 imageVector = icon,
                                 contentDescription = null,
-                                tint = color,
+                                tint = Color(0xFF1E88E5),
                                 modifier = Modifier.size(24.dp)
                             )
                         }
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
                             text = record.title,
                             style = MaterialTheme.typography.titleMedium,
@@ -1058,22 +1066,74 @@ private fun MedicalRecordItemCard(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
-                        val formattedDate = if (!record.recordDate.isNullOrBlank()) {
-                            DateUtils.formatIsoDateTime(record.recordDate, isPersian)
-                        } else null
-                        val subText = listOfNotNull(category.title, formattedDate).joinToString(" • ")
-                        Text(
-                            text = subText,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Color.Gray
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Surface(
+                                color = Color(0xFF1E88E5),
+                                shape = RoundedCornerShape(6.dp)
+                            ) {
+                                Text(
+                                    text = category.title,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.White,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                )
+                            }
+
+                            if (!record.recordDate.isNullOrBlank()) {
+                                val formattedDate = DateUtils.formatIsoDate(record.recordDate, isPersian)
+                                Text(
+                                    text = formattedDate,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = Color.Gray
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Left Side (RTL): Edit Pencil & Delete Trash Action Icon Buttons
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(
+                        onClick = onEditClick,
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Edit,
+                            contentDescription = "ویرایش",
+                            tint = Color(0xFF10B981),
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+
+                    IconButton(
+                        onClick = onDeleteClick,
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.DeleteOutline,
+                            contentDescription = "حذف",
+                            tint = Color(0xFFEF4444),
+                            modifier = Modifier.size(20.dp)
                         )
                     }
                 }
             }
 
-            HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f))
-
-            if (!record.doctorName.isNullOrBlank() || !record.centerName.isNullOrBlank()) {
+            // Description Section (if present)
+            if (!record.description.isNullOrBlank()) {
+                Text(
+                    text = record.description,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else if (!record.doctorName.isNullOrBlank() || !record.centerName.isNullOrBlank()) {
                 val doctorCenterInfo = listOfNotNull(record.doctorName, record.centerName).joinToString(" | ")
                 Text(
                     text = doctorCenterInfo,
@@ -1082,244 +1142,183 @@ private fun MedicalRecordItemCard(
                 )
             }
 
-            // Attached Files & Smart AI Analysis Section
+            // Attached Files Section (ONLY rendered if record.files is NOT empty)
             if (record.files.isNotEmpty()) {
-                // Attachment Count Row
+                HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f))
+
+                // Header Row with Collapsible Toggle
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { isFilesExpanded = !isFilesExpanded },
+                    horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.AttachFile,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(Modifier.width(4.dp))
-                    val fileCountText = if (record.files.size == 1) "۱ فایل پیوست شده" else "${record.files.size} فایل پیوست شده"
-                    Text(
-                        text = if (isPersian) fileCountText.toPersianDigits() else fileCountText,
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-
-                // Light Green Smart AI Analysis Box (matching Capture.JPG)
-                Surface(
-                    color = Color(0xFFEAFCEB),
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    // Right Side (RTL): Paperclip Icon + Text "فایل‌های پیوست"
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        Icon(
+                            imageVector = Icons.Default.AttachFile,
+                            contentDescription = null,
+                            tint = Color(0xFF1E88E5),
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.attached_files),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+
+                    // Left Side (RTL): Chevron Arrow + File Count Badge
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Surface(
+                            color = Color(0xFF1E88E5),
+                            shape = RoundedCornerShape(12.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.AutoAwesome,
-                                contentDescription = null,
-                                tint = Color(0xFF0F9D58),
-                                modifier = Modifier.size(18.dp)
-                            )
+                            val countText = "${record.files.size} فایل".let { if (isPersian) it.toPersianDigits() else it }
                             Text(
-                                text = stringResource(R.string.ai_smart_analysis_title),
-                                style = MaterialTheme.typography.titleSmall,
+                                text = countText,
+                                style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF064E3B)
+                                color = Color.White,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                             )
                         }
-
-                        Text(
-                            text = stringResource(R.string.ai_smart_analysis_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFF047857)
+                        Icon(
+                            imageVector = if (isFilesExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                            contentDescription = null,
+                            tint = Color.Gray,
+                            modifier = Modifier.size(18.dp)
                         )
+                    }
+                }
 
+                // File Items List
+                AnimatedVisibility(visible = isFilesExpanded) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
                         record.files.forEach { file ->
                             val isCurrentFile = activeFileId == file.id
                             val isInterpreting = isCurrentFile && interpretationLoading
-                            val hasInterpretation = !file.interpretation.isNullOrBlank() || (isCurrentFile && !activeInterpretation.isNullOrBlank())
+                            val hasInterpretation = !file.interpretationText.isNullOrBlank() || (isCurrentFile && !activeInterpretation.isNullOrBlank())
                             val fileIcon = getFileIcon(file.extension, file.fileName)
 
-                            if (record.files.size > 1) {
-                                Surface(
-                                    color = Color.White.copy(alpha = 0.6f),
-                                    shape = RoundedCornerShape(8.dp),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Column(
-                                        modifier = Modifier.padding(8.dp),
-                                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                                    ) {
-                                        Row(
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                        ) {
-                                            Icon(
-                                                imageVector = fileIcon,
-                                                contentDescription = null,
-                                                tint = Color(0xFF064E3B),
-                                                modifier = Modifier.size(16.dp)
-                                            )
-                                            Text(
-                                                text = file.fileName.ifBlank { "فایل ضمیمه" },
-                                                style = MaterialTheme.typography.labelMedium,
-                                                fontWeight = FontWeight.Bold,
-                                                color = Color(0xFF064E3B),
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                        }
-
-                                        Button(
-                                            onClick = {
-                                                onGetInterpretation(file.id, file.fileName.ifBlank { "فایل ضمیمه" })
-                                            },
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .height(40.dp),
-                                            shape = RoundedCornerShape(8.dp),
-                                            colors = ButtonDefaults.buttonColors(
-                                                containerColor = Color(0xFF10B981),
-                                                contentColor = Color.White
-                                            )
-                                        ) {
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                horizontalArrangement = Arrangement.Center,
-                                                verticalAlignment = Alignment.CenterVertically
-                                            ) {
-                                                when {
-                                                    isInterpreting -> {
-                                                        CircularProgressIndicator(
-                                                            modifier = Modifier.size(16.dp),
-                                                            color = Color.White,
-                                                            strokeWidth = 2.dp
-                                                        )
-                                                        Spacer(Modifier.width(8.dp))
-                                                        Text(
-                                                            text = stringResource(R.string.analyzing_file),
-                                                            style = MaterialTheme.typography.labelMedium,
-                                                            fontWeight = FontWeight.Bold
-                                                        )
-                                                    }
-                                                    hasInterpretation -> {
-                                                        Icon(
-                                                            imageVector = Icons.Default.Check,
-                                                            contentDescription = null,
-                                                            modifier = Modifier.size(16.dp)
-                                                        )
-                                                        Spacer(Modifier.width(8.dp))
-                                                        Text(
-                                                            text = stringResource(R.string.view_interpretation_result),
-                                                            style = MaterialTheme.typography.labelMedium,
-                                                            fontWeight = FontWeight.Bold
-                                                        )
-                                                        Spacer(Modifier.weight(1f))
-                                                        Icon(
-                                                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                                            contentDescription = null,
-                                                            modifier = Modifier.size(16.dp)
-                                                        )
-                                                    }
-                                                    else -> {
-                                                        Icon(
-                                                            imageVector = Icons.Default.AutoAwesome,
-                                                            contentDescription = null,
-                                                            modifier = Modifier.size(16.dp)
-                                                        )
-                                                        Spacer(Modifier.width(8.dp))
-                                                        Text(
-                                                            text = stringResource(R.string.smart_file_interpretation),
-                                                            style = MaterialTheme.typography.labelMedium,
-                                                            fontWeight = FontWeight.Bold
-                                                        )
-                                                        Spacer(Modifier.weight(1f))
-                                                        Icon(
-                                                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                                            contentDescription = null,
-                                                            modifier = Modifier.size(16.dp)
-                                                        )
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            } else {
-                                Button(
-                                    onClick = {
-                                        onGetInterpretation(file.id, file.fileName.ifBlank { "فایل ضمیمه" })
-                                    },
+                            Surface(
+                                color = MaterialTheme.colorScheme.surface,
+                                shape = RoundedCornerShape(8.dp),
+                                border = BorderStroke(1.dp, Color(0xFFE0E0E0)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(42.dp),
-                                    shape = RoundedCornerShape(10.dp),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = Color(0xFF10B981),
-                                        contentColor = Color.White
-                                    )
+                                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
+                                    // Right Side (RTL): Clickable File Link
                                     Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.Center,
-                                        verticalAlignment = Alignment.CenterVertically
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .clickable {
+                                                openFileInExternalViewer(context, baseUrl, file.filePath ?: file.fileUrl)
+                                            }
                                     ) {
-                                        when {
-                                            isInterpreting -> {
+                                        Icon(
+                                            imageVector = fileIcon,
+                                            contentDescription = null,
+                                            tint = Color(0xFF1E88E5),
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Text(
+                                            text = file.fileName.ifBlank { "فایل ضمیمه" },
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = Color(0xFF1976D2),
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+
+                                    Spacer(Modifier.width(8.dp))
+
+                                    // Left Side (RTL): Outlined Smart Interpretation Button
+                                    when {
+                                        isInterpreting -> {
+                                            OutlinedButton(
+                                                onClick = {},
+                                                enabled = false,
+                                                shape = RoundedCornerShape(8.dp),
+                                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                                            ) {
                                                 CircularProgressIndicator(
-                                                    modifier = Modifier.size(18.dp),
-                                                    color = Color.White,
-                                                    strokeWidth = 2.dp
+                                                    modifier = Modifier.size(14.dp),
+                                                    strokeWidth = 2.dp,
+                                                    color = Color(0xFF1E88E5)
                                                 )
-                                                Spacer(Modifier.width(8.dp))
+                                                Spacer(Modifier.width(6.dp))
                                                 Text(
                                                     text = stringResource(R.string.analyzing_file),
-                                                    style = MaterialTheme.typography.labelLarge,
-                                                    fontWeight = FontWeight.Bold
+                                                    style = MaterialTheme.typography.labelSmall
                                                 )
                                             }
-                                            hasInterpretation -> {
-                                                Icon(
-                                                    imageVector = Icons.Default.Check,
-                                                    contentDescription = null,
-                                                    modifier = Modifier.size(18.dp)
-                                                )
-                                                Spacer(Modifier.width(8.dp))
-                                                Text(
-                                                    text = stringResource(R.string.view_interpretation_result),
-                                                    style = MaterialTheme.typography.labelLarge,
-                                                    fontWeight = FontWeight.Bold
-                                                )
-                                                Spacer(Modifier.weight(1f))
-                                                Icon(
-                                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                                    contentDescription = null,
-                                                    modifier = Modifier.size(18.dp)
-                                                )
-                                            }
-                                            else -> {
+                                        }
+                                        hasInterpretation -> {
+                                            OutlinedButton(
+                                                onClick = {
+                                                    onGetInterpretation(file.id, file.fileName.ifBlank { "فایل ضمیمه" })
+                                                },
+                                                shape = RoundedCornerShape(8.dp),
+                                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                                                border = BorderStroke(1.dp, Color(0xFF10B981)),
+                                                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF10B981))
+                                            ) {
                                                 Icon(
                                                     imageVector = Icons.Default.AutoAwesome,
                                                     contentDescription = null,
-                                                    modifier = Modifier.size(18.dp)
+                                                    modifier = Modifier.size(14.dp)
                                                 )
-                                                Spacer(Modifier.width(8.dp))
+                                                Spacer(Modifier.width(4.dp))
                                                 Text(
-                                                    text = stringResource(R.string.smart_file_interpretation),
-                                                    style = MaterialTheme.typography.labelLarge,
+                                                    text = stringResource(R.string.view_interpretation_result),
+                                                    style = MaterialTheme.typography.labelSmall,
                                                     fontWeight = FontWeight.Bold
                                                 )
-                                                Spacer(Modifier.weight(1f))
+                                            }
+                                        }
+                                        else -> {
+                                            OutlinedButton(
+                                                onClick = {
+                                                    onGetInterpretation(file.id, file.fileName.ifBlank { "فایل ضمیمه" })
+                                                },
+                                                shape = RoundedCornerShape(8.dp),
+                                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                                                border = BorderStroke(1.dp, Color(0xFF1E88E5)),
+                                                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF1E88E5))
+                                            ) {
                                                 Icon(
-                                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                                    imageVector = Icons.Default.AutoAwesome,
                                                     contentDescription = null,
-                                                    modifier = Modifier.size(18.dp)
+                                                    modifier = Modifier.size(14.dp)
+                                                )
+                                                Spacer(Modifier.width(4.dp))
+                                                Text(
+                                                    text = stringResource(R.string.smart_file_interpretation),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.Bold
                                                 )
                                             }
                                         }
@@ -1328,36 +1327,6 @@ private fun MedicalRecordItemCard(
                             }
                         }
                     }
-                }
-            }
-
-            // Bottom Footer: Action Buttons (Edit and Delete)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Start,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                IconButton(
-                    onClick = onEditClick,
-                    modifier = Modifier.size(36.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Edit,
-                        contentDescription = "ویرایش",
-                        tint = Color(0xFF10B981),
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-                IconButton(
-                    onClick = onDeleteClick,
-                    modifier = Modifier.size(36.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.DeleteOutline,
-                        contentDescription = "حذف",
-                        tint = Color(0xFFEF4444),
-                        modifier = Modifier.size(20.dp)
-                    )
                 }
             }
         }
@@ -1888,7 +1857,7 @@ private fun MedicalRecordDetailSheet(
             HorizontalDivider()
 
             if (!record.recordDate.isNullOrBlank()) {
-                val formattedDate = DateUtils.formatIsoDateTime(record.recordDate, isPersian)
+                val formattedDate = DateUtils.formatIsoDate(record.recordDate, isPersian)
                 Text("تاریخ ثبت: $formattedDate", style = MaterialTheme.typography.bodyMedium)
             }
 
