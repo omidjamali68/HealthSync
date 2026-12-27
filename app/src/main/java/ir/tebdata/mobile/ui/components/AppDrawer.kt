@@ -66,59 +66,64 @@ fun AppDrawer(
     onShowMessage: ((String) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    val displayUserName = userName.ifBlank { "کاربر" }
+    val defaultUserName = stringResource(R.string.drawer_default_user_name)
+    val displayUserName = userName.ifBlank { defaultUserName }
     val displayUserMobile = (userMobile.ifBlank { "" }).toPersianDigits()
 
     val primaryGreen = Color(0xFF10B981)
 
+    val remindersComingSoonMsg = stringResource(R.string.drawer_reminders_coming_soon)
+    val tutorialComingSoonMsg = stringResource(R.string.drawer_tutorial_coming_soon)
+    val inviteComingSoonMsg = stringResource(R.string.drawer_invite_coming_soon)
+
     val menuItems = listOf(
         DrawerMenuItem(
-            title = "پروفایل کاربری",
+            title = stringResource(R.string.drawer_user_profile),
             icon = Icons.Default.Person,
             onClick = onNavigateToProfile
         ),
         DrawerMenuItem(
-            title = "پروفایل سلامت",
+            title = stringResource(R.string.drawer_health_profile),
             icon = Icons.Default.Favorite,
             onClick = onNavigateToHealthProfile
         ),
         DrawerMenuItem(
-            title = "دسترسی‌ها",
+            title = stringResource(R.string.drawer_permissions),
             icon = Icons.Default.Shield,
             onClick = onNavigateToPermissions
         ),
         DrawerMenuItem(
-            title = "همگام‌سازی",
+            title = stringResource(R.string.drawer_sync),
             icon = Icons.Default.Sync,
             onClick = onNavigateToSync
         ),
         DrawerMenuItem(
-            title = "تنظیمات",
+            title = stringResource(R.string.drawer_settings),
             icon = Icons.Default.Settings,
             onClick = onNavigateToSettings
         ),
         DrawerMenuItem(
-            title = "یادآوری",
+            title = stringResource(R.string.drawer_reminders),
             icon = Icons.Default.NotificationsNone,
-            onClick = { onShowMessage?.invoke("بخش یادآوری به زودی فعال می‌شود") }
+            onClick = { onShowMessage?.invoke(remindersComingSoonMsg) }
         ),
         DrawerMenuItem(
-            title = "درباره طب دیتا",
+            title = stringResource(R.string.drawer_about),
             icon = Icons.Default.Info,
             onClick = onNavigateToAbout
         ),
         DrawerMenuItem(
-            title = "ویدئو آموزشی",
+            title = stringResource(R.string.drawer_tutorial_video),
             icon = Icons.Default.PlayCircleOutline,
-            onClick = { onShowMessage?.invoke("ویدیوهای آموزشی به زودی قرار می‌گیرند") }
+            onClick = { onShowMessage?.invoke(tutorialComingSoonMsg) }
         ),
         DrawerMenuItem(
-            title = "دعوت از دوستان",
+            title = stringResource(R.string.drawer_invite_friends),
             icon = Icons.Default.GroupAdd,
-            onClick = { onShowMessage?.invoke("لینک دعوت از دوستان به زودی فعال می‌شود") }
+            onClick = { onShowMessage?.invoke(inviteComingSoonMsg) }
         ),
         DrawerMenuItem(
-            title = "ارتباط با پشتیبانی",
+            title = stringResource(R.string.drawer_contact_support),
             icon = Icons.Default.HeadsetMic,
             onClick = { onShowMessage?.invoke("پشتیبانی: o.jamali2016@gmail.com") }
         ),

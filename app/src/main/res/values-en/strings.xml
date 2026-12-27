@@ -222,4 +222,66 @@
     <string name="session_expired_warning">Your session has expired. Please log in again.</string>
     <string name="error_loading_data">Error loading data.</string>
     <string name="menu">Menu</string>
+
+    <!-- Drawer -->
+    <string name="drawer_user_profile">User Profile</string>
+    <string name="drawer_health_profile">Health Profile</string>
+    <string name="drawer_permissions">Permissions</string>
+    <string name="drawer_sync">Sync</string>
+    <string name="drawer_settings">Settings</string>
+    <string name="drawer_reminders">Reminders</string>
+    <string name="drawer_reminders_coming_soon">Reminders feature coming soon</string>
+    <string name="drawer_about">About TebData</string>
+    <string name="drawer_tutorial_video">Tutorial Video</string>
+    <string name="drawer_tutorial_coming_soon">Tutorial videos coming soon</string>
+    <string name="drawer_invite_friends">Invite Friends</string>
+    <string name="drawer_invite_coming_soon">Invite link coming soon</string>
+    <string name="drawer_contact_support">Contact Support</string>
+    <string name="drawer_default_user_name">User</string>
+
+    <!-- About Screen -->
+    <string name="about_title">About TebData</string>
+    <string name="about_description">TebData is a health information management platform that helps you store and monitor your medical records and data securely and intelligently.</string>
+    <string name="contact_support_button">Call Support</string>
+    <string name="terms_prefix">Click here to view </string>
+    <string name="terms_link_text">Terms &amp; Conditions</string>
+    <string name="terms_dialog_title">TebData Terms &amp; Conditions</string>
+    <string name="terms_rule_1">1. Privacy &amp; Data Security:\nAll your health data and medical records are stored using encrypted security keys and will never be shared without your explicit consent.</string>
+    <string name="terms_rule_2">2. AI Insights:\nAI-generated reports and interpretations supplement your physician\'s opinion and should not replace professional medical advice.</string>
+    <string name="terms_rule_3">3. Data Ownership:\nYou retain full ownership of all data stored in TebData and may request complete data deletion at any time.</string>
+    <string name="terms_understood_button">Got it</string>
+    <string name="back_action">Back</string>
+    <string name="telegram">Telegram</string>
+    <string name="instagram">Instagram</string>
+    <string name="website">Website</string>
+    <string name="email">Email</string>
+
+    <!-- Dashboard Extra -->
+    <string name="dashboard_title">Dashboard</string>
+    <string name="refresh_action">Refresh</string>
+    <string name="attention_items_title">Items Requiring Attention</string>
+    <string name="no_critical_alerts">No Critical Alerts</string>
+    <string name="recent_reports_need_review">Recent reports need review</string>
+    <string name="recent_reports_review_desc">The following items were identified from recent medical reports for follow-up.</string>
+    <string name="recent_reports_ok">Recent reports reviewed</string>
+    <string name="recent_reports_ok_desc">No urgent items requiring immediate follow-up were found in recent reports.</string>
+    <string name="severity_emergency">Emergency</string>
+    <string name="severity_high">High</string>
+    <string name="severity_medium">Medium</string>
+    <string name="severity_low">Low</string>
+    <string name="my_health_metrics">My Health Metrics</string>
+    <string name="blood_oxygen">Blood Oxygen</string>
+    <string name="blood_sugar_avg">Average Blood Sugar</string>
+    <string name="blood_pressure">Blood Pressure</string>
+    <string name="not_recorded">Not recorded</string>
+    <string name="no_data_recorded">No data recorded</string>
+    <string name="latest_medical_records">Latest Medical Records</string>
+    <string name="view_all">View All</string>
+    <string name="no_medical_records_yet">No medical records recorded yet.</string>
+    <string name="health_connect_connection">Health Connect Status</string>
+    <string name="health_connect_connected_desc">Health data is connected.</string>
+    <string name="health_connect_disconnected_desc">No data received from Health Connect.</string>
+    <string name="connected">Connected</string>
+    <string name="disconnected">Disconnected</string>
+    <string name="default_medical_record_title">Medical Record</string>
 </resources>

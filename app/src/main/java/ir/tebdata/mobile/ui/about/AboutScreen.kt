@@ -1,6 +1,8 @@
 package ir.tebdata.mobile.ui.about
 
 import ir.tebdata.mobile.BuildConfig
+import ir.tebdata.mobile.R
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -129,7 +131,7 @@ fun AboutScreen(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "بازگشت",
+                        contentDescription = stringResource(R.string.back_action),
                         tint = Color(0xFF10B981)
                     )
                 }
@@ -146,7 +148,7 @@ fun AboutScreen(
             ) {
                 // Title: درباره طب دیتا
                 Text(
-                    text = "درباره طب دیتا",
+                    text = stringResource(R.string.about_title),
                     style = MaterialTheme.typography.headlineMedium.copy(
                         fontSize = 26.sp,
                         fontWeight = FontWeight.Bold,
@@ -160,7 +162,7 @@ fun AboutScreen(
 
                 // Paragraph Text
                 Text(
-                    text = "طب دیتا یک پلتفرم مدیریت اطلاعات سلامت است که به شما کمک می‌کند سوابق و داده‌های پزشکی‌تان را یکپارچه، امن و همیشه در دسترس نگه دارید؛ تا با کمک تحلیل ها و تفسیرهای هوش مصنوعی (Ai) تصمیم‌های بهتر و آگاهانه‌تری برای سلامتی خودتان و خانواده‌تان بگیرید.",
+                    text = stringResource(R.string.about_description),
                     style = MaterialTheme.typography.bodyLarge.copy(
                         fontSize = 15.sp,
                         lineHeight = 28.sp,
@@ -181,28 +183,28 @@ fun AboutScreen(
                 ) {
                     SocialIconButton(
                         icon = Icons.AutoMirrored.Filled.Send,
-                        contentDescription = "تلگرام",
+                        contentDescription = stringResource(R.string.telegram),
                         onClick = {
                             openUrl(context, "https://t.me/omidjamali_jo")
                         }
                     )
                     SocialIconButton(
                         icon = Icons.Default.CameraAlt,
-                        contentDescription = "اینستاگرام",
+                        contentDescription = stringResource(R.string.instagram),
                         onClick = {
                             openUrl(context, "https://instagram.com/tebdatanotyet")
                         }
                     )
                     SocialIconButton(
                         icon = Icons.Default.Language,
-                        contentDescription = "وب‌سایت",
+                        contentDescription = stringResource(R.string.website),
                         onClick = {
                             openUrl(context, "https://tebdata.ir")
                         }
                     )
                     SocialIconButton(
                         icon = Icons.Default.Email,
-                        contentDescription = "ایمیل",
+                        contentDescription = stringResource(R.string.email),
                         onClick = {
                             sendEmail(context, "o.jamali2016@gmail.com")
                         }
@@ -231,7 +233,7 @@ fun AboutScreen(
                         horizontalArrangement = Arrangement.Center
                     ) {
                         Text(
-                            text = "تماس با پشتیبانی",
+                            text = stringResource(R.string.contact_support_button),
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontSize = 17.sp,
                                 fontWeight = FontWeight.Bold,
@@ -251,8 +253,10 @@ fun AboutScreen(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 // Terms and Conditions link
+                val termsPrefixStr = stringResource(R.string.terms_prefix)
+                val termsLinkStr = stringResource(R.string.terms_link_text)
                 val termsText = buildAnnotatedString {
-                    append("برای مشاهده قوانین و مقررات ")
+                    append(termsPrefixStr)
                     withStyle(
                         style = SpanStyle(
                             color = Color(0xFF10B981),
@@ -260,7 +264,7 @@ fun AboutScreen(
                             textDecoration = TextDecoration.Underline
                         )
                     ) {
-                        append("کلیک کنین")
+                        append(termsLinkStr)
                     }
                 }
 
@@ -572,7 +576,7 @@ private fun TermsAndConditionsDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                text = "قوانین و مقررات طب دیتا",
+                text = stringResource(R.string.terms_dialog_title),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF1F2937)
@@ -589,7 +593,7 @@ private fun TermsAndConditionsDialog(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = "۱. حریم خصوصی و امنیت داده‌ها:\nتمام اطلاعات سلامت و پرونده‌های پزشکی شما با استفاده از کلیدهای رمزنگاری پیشرفته ذخیره و منتقل می‌شوند و فقط با اجازه صریح شما قابل اشتراک‌گذاری خواهند بود.",
+                    text = stringResource(R.string.terms_rule_1),
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontSize = 14.sp,
                         lineHeight = 22.sp,
@@ -598,7 +602,7 @@ private fun TermsAndConditionsDialog(
                     textAlign = TextAlign.Right
                 )
                 Text(
-                    text = "۲. تحلیل‌های هوش مصنوعی:\nگزارش‌ها و تفسیرهای هوش مصنوعی مکمل نظرات پزشک معالج شما هستند و نباید جایگزین تشخیص و تجویز مستقیم پزشکی قرار گیرند.",
+                    text = stringResource(R.string.terms_rule_2),
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontSize = 14.sp,
                         lineHeight = 22.sp,
@@ -607,7 +611,7 @@ private fun TermsAndConditionsDialog(
                     textAlign = TextAlign.Right
                 )
                 Text(
-                    text = "۳. مالکیت داده‌ها:\nشما مالک کامل اطلاعات ثبت شده خود در طب دیتا هستید و هر زمان می‌توانید خروجی داده‌های خود را دریافت یا درخواست حذف کامل نمایید.",
+                    text = stringResource(R.string.terms_rule_3),
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontSize = 14.sp,
                         lineHeight = 22.sp,
@@ -619,7 +623,7 @@ private fun TermsAndConditionsDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("متوجه شدم", color = Color(0xFF10B981), fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.terms_understood_button), color = Color(0xFF10B981), fontWeight = FontWeight.Bold)
             }
         }
     )

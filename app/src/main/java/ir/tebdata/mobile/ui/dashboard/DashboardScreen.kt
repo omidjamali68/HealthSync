@@ -143,7 +143,7 @@ fun DashboardScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            text = "داشبورد",
+                            text = stringResource(R.string.dashboard_title),
                             color = Color.White,
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
@@ -164,7 +164,7 @@ fun DashboardScreen(
                         IconButton(onClick = { vm.loadDashboardData() }) {
                             Icon(
                                 imageVector = Icons.Default.Refresh,
-                                contentDescription = "به‌روزرسانی",
+                                contentDescription = stringResource(R.string.refresh_action),
                                 tint = Color.White
                             )
                         }
@@ -260,7 +260,7 @@ private fun AttentionItemsCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "موارد نیازمند توجه",
+                    text = stringResource(R.string.attention_items_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF1E293B)
@@ -278,7 +278,7 @@ private fun AttentionItemsCard(
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = "بدون هشدار مهم",
+                            text = stringResource(R.string.no_critical_alerts),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFF16A34A)
@@ -306,13 +306,13 @@ private fun AttentionItemsCard(
                     }
                     Column {
                         Text(
-                            text = "گزارش‌های اخیر نیازمند بررسی هستند",
+                            text = stringResource(R.string.recent_reports_need_review),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF0F172A)
                         )
                         Text(
-                            text = "موارد زیر بر اساس گزارش‌های پزشکی اخیر برای پیگیری نمایش داده شده‌اند.",
+                            text = stringResource(R.string.recent_reports_review_desc),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFF64748B),
                             modifier = Modifier.padding(top = 2.dp)
@@ -350,13 +350,13 @@ private fun AttentionItemsCard(
                     }
                     Column {
                         Text(
-                            text = "گزارش‌های اخیر بررسی شدند",
+                            text = stringResource(R.string.recent_reports_ok),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF0F172A)
                         )
                         Text(
-                            text = "در گزارش‌های اخیر مورد مهمی برای پیگیری فوری مشاهده نشده است.",
+                            text = stringResource(R.string.recent_reports_ok_desc),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFF64748B),
                             modifier = Modifier.padding(top = 2.dp)
@@ -375,10 +375,10 @@ private fun AttentionItemRow(
 ) {
     val severity = (item.severity ?: "Low").trim().lowercase()
     val (badgeBg, badgeText, severityLabel) = when (severity) {
-        "emergency" -> Triple(Color(0xFFFEF2F2), Color(0xFFDC2626), "فوری")
-        "high" -> Triple(Color(0xFFFEF2F2), Color(0xFFDC2626), "زیاد")
-        "medium" -> Triple(Color(0xFFFFFBEB), Color(0xFFD97706), "متوسط")
-        else -> Triple(Color(0xFFF0FDF4), Color(0xFF16A34A), "کم")
+        "emergency" -> Triple(Color(0xFFFEF2F2), Color(0xFFDC2626), stringResource(R.string.severity_emergency))
+        "high" -> Triple(Color(0xFFFEF2F2), Color(0xFFDC2626), stringResource(R.string.severity_high))
+        "medium" -> Triple(Color(0xFFFFFBEB), Color(0xFFD97706), stringResource(R.string.severity_medium))
+        else -> Triple(Color(0xFFF0FDF4), Color(0xFF16A34A), stringResource(R.string.severity_low))
     }
 
     val isPersian = DateUtils.isPersianMode()
@@ -490,7 +490,7 @@ private fun HealthMetricsCard(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = "شاخص‌های سلامت من",
+                text = stringResource(R.string.my_health_metrics),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF1E293B)
@@ -502,6 +502,9 @@ private fun HealthMetricsCard(
             val bloodSugar = healthMetrics?.bloodSugar
             val bloodPressure = healthMetrics?.bloodPressure
 
+            val notRecordedStr = stringResource(R.string.not_recorded)
+            val noDataRecordedStr = stringResource(R.string.no_data_recorded)
+
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -509,30 +512,30 @@ private fun HealthMetricsCard(
                 ) {
                     // Blood Oxygen Card
                     MetricItemBox(
-                        title = "اکسیژن خون",
+                        title = stringResource(R.string.blood_oxygen),
                         icon = Icons.Default.WaterDrop,
                         iconTint = Color(0xFF0284C7),
                         iconBg = Color(0xFFE0F2FE),
-                        valueText = bloodOxygen?.value?.let { "${formatDouble(it)}%" } ?: "ثبت نشده",
-                        dateText = bloodOxygen?.recordedAt?.let { DateUtils.formatIsoDateTime(it, isPersian) } ?: "داده‌ای ثبت نشده",
+                        valueText = bloodOxygen?.value?.let { "${formatDouble(it)}%" } ?: notRecordedStr,
+                        dateText = bloodOxygen?.recordedAt?.let { DateUtils.formatIsoDateTime(it, isPersian) } ?: noDataRecordedStr,
                         modifier = Modifier.weight(1f)
                     )
 
                     // Blood Sugar Card
                     MetricItemBox(
-                        title = "میانگین قند",
+                        title = stringResource(R.string.blood_sugar_avg),
                         icon = Icons.Default.MonitorHeart,
                         iconTint = Color(0xFFD97706),
                         iconBg = Color(0xFFFEF3C7),
-                        valueText = bloodSugar?.value?.let { formatDouble(it) } ?: "ثبت نشده",
-                        dateText = bloodSugar?.recordedAt?.let { DateUtils.formatIsoDateTime(it, isPersian) } ?: "داده‌ای ثبت نشده",
+                        valueText = bloodSugar?.value?.let { formatDouble(it) } ?: notRecordedStr,
+                        dateText = bloodSugar?.recordedAt?.let { DateUtils.formatIsoDateTime(it, isPersian) } ?: noDataRecordedStr,
                         modifier = Modifier.weight(1f)
                     )
                 }
 
                 // Blood Pressure Card
                 MetricItemBox(
-                    title = "فشار خون",
+                    title = stringResource(R.string.blood_pressure),
                     icon = Icons.Default.Favorite,
                     iconTint = Color(0xFFDC2626),
                     iconBg = Color(0xFFFEF2F2),
@@ -541,9 +544,9 @@ private fun HealthMetricsCard(
                     } else if (bloodPressure?.value != null) {
                         formatDouble(bloodPressure.value)
                     } else {
-                        "ثبت نشده"
+                        notRecordedStr
                     },
-                    dateText = bloodPressure?.recordedAt?.let { DateUtils.formatIsoDateTime(it, isPersian) } ?: "داده‌ای ثبت نشده",
+                    dateText = bloodPressure?.recordedAt?.let { DateUtils.formatIsoDateTime(it, isPersian) } ?: noDataRecordedStr,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -591,11 +594,12 @@ private fun MetricItemBox(
                     )
                 }
 
+                val notRecordedStr = stringResource(R.string.not_recorded)
                 Text(
                     text = valueText,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = if (valueText == "ثبت نشده") Color(0xFF94A3B8) else Color(0xFF0F172A)
+                    color = if (valueText == notRecordedStr) Color(0xFF94A3B8) else Color(0xFF0F172A)
                 )
             }
 
@@ -645,7 +649,7 @@ private fun LatestMedicalRecordsCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "آخرین سوابق پزشکی",
+                    text = stringResource(R.string.latest_medical_records),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF1E293B)
@@ -660,7 +664,7 @@ private fun LatestMedicalRecordsCard(
                     horizontalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     Text(
-                        text = "مشاهده همه",
+                        text = stringResource(R.string.view_all),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -675,6 +679,8 @@ private fun LatestMedicalRecordsCard(
             }
 
             HorizontalDivider(color = Color(0xFFF1F5F9))
+
+            val defaultRecordTitle = stringResource(R.string.default_medical_record_title)
 
             if (records.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -717,7 +723,7 @@ private fun LatestMedicalRecordsCard(
 
                                     Column {
                                         Text(
-                                            text = item.title.orEmpty().ifBlank { "سابقه پزشکی" },
+                                            text = item.title.orEmpty().ifBlank { defaultRecordTitle },
                                             style = MaterialTheme.typography.bodyMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = Color(0xFF1E293B)
@@ -762,7 +768,7 @@ private fun LatestMedicalRecordsCard(
                             modifier = Modifier.size(36.dp)
                         )
                         Text(
-                            text = "هنوز سابقه پزشکی ثبت نشده است.",
+                            text = stringResource(R.string.no_medical_records_yet),
                             style = MaterialTheme.typography.bodySmall,
                             color = Color(0xFF64748B)
                         )
@@ -816,13 +822,13 @@ private fun HealthConnectCard(
 
                 Column {
                     Text(
-                        text = "اتصال به Health Connect",
+                        text = stringResource(R.string.health_connect_connection),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF0F172A)
                     )
                     Text(
-                        text = if (isConnected) "داده‌های سلامت متصل هستند." else "داده‌ای از Health Connect دریافت نشده است.",
+                        text = if (isConnected) stringResource(R.string.health_connect_connected_desc) else stringResource(R.string.health_connect_disconnected_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = Color(0xFF64748B),
                         modifier = Modifier.padding(top = 2.dp)
@@ -835,7 +841,7 @@ private fun HealthConnectCard(
                 shape = RoundedCornerShape(20.dp)
             ) {
                 Text(
-                    text = if (isConnected) "متصل" else "قطع",
+                    text = if (isConnected) stringResource(R.string.connected) else stringResource(R.string.disconnected),
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,

@@ -222,4 +222,66 @@
     <string name="session_expired_warning">جلسه شما منقضی شده است. لطفاً دوباره وارد شوید.</string>
     <string name="error_loading_data">خطا در دریافت اطلاعات.</string>
     <string name="menu">منو</string>
+
+    <!-- Drawer -->
+    <string name="drawer_user_profile">پروفایل کاربری</string>
+    <string name="drawer_health_profile">پروفایل سلامت</string>
+    <string name="drawer_permissions">دسترسی‌ها</string>
+    <string name="drawer_sync">همگام‌سازی</string>
+    <string name="drawer_settings">تنظیمات</string>
+    <string name="drawer_reminders">یادآوری</string>
+    <string name="drawer_reminders_coming_soon">بخش یادآوری به زودی فعال می‌شود</string>
+    <string name="drawer_about">درباره طب دیتا</string>
+    <string name="drawer_tutorial_video">ویدئو آموزشی</string>
+    <string name="drawer_tutorial_coming_soon">ویدیوهای آموزشی به زودی قرار می‌گیرند</string>
+    <string name="drawer_invite_friends">دعوت از دوستان</string>
+    <string name="drawer_invite_coming_soon">لینک دعوت از دوستان به زودی فعال می‌شود</string>
+    <string name="drawer_contact_support">ارتباط با پشتیبانی</string>
+    <string name="drawer_default_user_name">کاربر</string>
+
+    <!-- About Screen -->
+    <string name="about_title">درباره طب دیتا</string>
+    <string name="about_description">طب دیتا یک پلتفرم مدیریت اطلاعات سلامت است که به شما کمک می‌کند سوابق و داده‌های پزشکی‌تان را به‌صورت یکپارچه، امن و هوشمند ذخیره و پایش کنید.</string>
+    <string name="contact_support_button">تماس با پشتیبانی</string>
+    <string name="terms_prefix">برای مشاهده قوانین و مقررات </string>
+    <string name="terms_link_text">کلیک کنین</string>
+    <string name="terms_dialog_title">قوانین و مقررات طب دیتا</string>
+    <string name="terms_rule_1">۱. حریم خصوصی و امنیت داده‌ها:\nتمام اطلاعات سلامت و پرونده‌های پزشکی شما با استفاده از کلیدهای امنیتی رمزشده نگهداری می‌شوند و بدون اجازه مستقیم شما به هیچ شخص یا سازمانی منتقلی نخواهند شد.</string>
+    <string name="terms_rule_2">۲. تحلیل‌های هوش مصنوعی:\nگزارش‌ها و تفسیرهای هوش مصنوعی مکمل نظرات پزشک معالج شما هستند و نباید مبنای تصمیم‌گیری مستقیم پزشکی بدون مشورت با متخصص قرار گیرند.</string>
+    <string name="terms_rule_3">۳. مالکیت داده‌ها:\nشما مالک کامل اطلاعات ثبت شده خود در طب دیتا هستید و هر زمان می‌توانید درخواست پاک‌سازی کامل داده‌ها را ثبت کنید.</string>
+    <string name="terms_understood_button">متوجه شدم</string>
+    <string name="back_action">بازگشت</string>
+    <string name="telegram">تلگرام</string>
+    <string name="instagram">اینستاگرام</string>
+    <string name="website">وب‌سایت</string>
+    <string name="email">ایمیل</string>
+
+    <!-- Dashboard Extra -->
+    <string name="dashboard_title">داشبورد</string>
+    <string name="refresh_action">به‌روزرسانی</string>
+    <string name="attention_items_title">موارد نیازمند توجه</string>
+    <string name="no_critical_alerts">بدون هشدار مهم</string>
+    <string name="recent_reports_need_review">گزارش‌های اخیر نیازمند بررسی هستند</string>
+    <string name="recent_reports_review_desc">موارد زیر بر اساس گزارش‌های پزشکی اخیر برای پیگیری نمایش داده شده‌اند.</string>
+    <string name="recent_reports_ok">گزارش‌های اخیر بررسی شدند</string>
+    <string name="recent_reports_ok_desc">در گزارش‌های اخیر مورد مهمی برای پیگیری فوری مشاهده نشده است.</string>
+    <string name="severity_emergency">فوری</string>
+    <string name="severity_high">زیاد</string>
+    <string name="severity_medium">متوسط</string>
+    <string name="severity_low">کم</string>
+    <string name="my_health_metrics">شاخص‌های سلامت من</string>
+    <string name="blood_oxygen">اکسیژن خون</string>
+    <string name="blood_sugar_avg">میانگین قند</string>
+    <string name="blood_pressure">فشار خون</string>
+    <string name="not_recorded">ثبت نشده</string>
+    <string name="no_data_recorded">داده‌ای ثبت نشده</string>
+    <string name="latest_medical_records">آخرین سوابق پزشکی</string>
+    <string name="view_all">مشاهده همه</string>
+    <string name="no_medical_records_yet">هنوز سابقه پزشکی ثبت نشده است.</string>
+    <string name="health_connect_connection">اتصال به Health Connect</string>
+    <string name="health_connect_connected_desc">داده‌های سلامت متصل هستند.</string>
+    <string name="health_connect_disconnected_desc">داده‌ای از Health Connect دریافت نشده است.</string>
+    <string name="connected">متصل</string>
+    <string name="disconnected">قطع</string>
+    <string name="default_medical_record_title">سابقه پزشکی</string>
 </resources>
