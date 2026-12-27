@@ -21,8 +21,8 @@ android {
         applicationId = "com.example.healthsync"
         minSdk = 29
         targetSdk = 37
-        versionCode = 4
-        versionName = "2.1.2"
+        versionCode = 5
+        versionName = "2.1.3"
 
         buildConfigField(
             "String", "DEFAULT_BASE_URL",

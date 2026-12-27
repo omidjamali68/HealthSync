@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.HeadsetMic
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -284,15 +285,53 @@ fun AboutScreen(
                     )
                 }
 
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Check for Updates Button ("بررسی بروزرسانی")
+                OutlinedButton(
+                    onClick = {
+                        openUpdateUrl(context, "https://cafebazaar.ir/app/com.example.healthsync")
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp),
+                    shape = RoundedCornerShape(24.dp),
+                    border = BorderStroke(1.dp, Color(0xFF10B981)),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = Color(0xFF10B981)
+                    )
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Refresh,
+                            contentDescription = null,
+                            tint = Color(0xFF10B981),
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.check_for_updates),
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF10B981)
+                            )
+                        )
+                    }
+                }
+
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Version string at bottom
+                // Dynamic App Version Display
                 Box(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "version ${BuildConfig.VERSION_NAME} - TebData",
+                        text = "version ${BuildConfig.VERSION_NAME} - cafeBazaar",
                         style = MaterialTheme.typography.bodySmall.copy(
                             fontSize = 13.sp,
                             color = Color(0xFF9CA3AF)
@@ -656,5 +695,18 @@ private fun dialPhone(context: Context, phoneNumber: String) {
         context.startActivity(intent)
     } catch (e: Exception) {
         Toast.makeText(context, "شماره تماس پشتیبانی: 021-91000000", Toast.LENGTH_LONG).show()
+    }
+}
+
+private fun openUpdateUrl(context: Context, webUrl: String) {
+    val bazaarPackage = "com.farsitel.bazaar"
+    val appId = "com.example.healthsync"
+    val bazaarIntent = Intent(Intent.ACTION_VIEW, Uri.parse("bazaar://details?id=$appId")).apply {
+        setPackage(bazaarPackage)
+    }
+    try {
+        context.startActivity(bazaarIntent)
+    } catch (e: Exception) {
+        openUrl(context, webUrl)
     }
 }

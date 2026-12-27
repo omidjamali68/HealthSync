@@ -35,13 +35,13 @@ class MainActivity : AppCompatActivity() {
     lateinit var configStore: SecureConfigStore
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
         if (!configStore.isLanguageInitialized) {
             configStore.appLanguage = "fa"
             configStore.isLanguageInitialized = true
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("fa"))
         }
-
-        super.onCreate(savedInstanceState)
 
         setContent {
             val isLoggedIn by sessionManager.isLoggedInFlow.collectAsState()

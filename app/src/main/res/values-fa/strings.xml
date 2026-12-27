@@ -284,4 +284,5 @@
     <string name="connected">متصل</string>
     <string name="disconnected">قطع</string>
     <string name="default_medical_record_title">سابقه پزشکی</string>
+    <string name="check_for_updates">بررسی بروزرسانی</string>
 </resources>

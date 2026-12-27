@@ -284,4 +284,5 @@
     <string name="connected">Connected</string>
     <string name="disconnected">Disconnected</string>
     <string name="default_medical_record_title">Medical Record</string>
+    <string name="check_for_updates">Check for Updates</string>
 </resources>
