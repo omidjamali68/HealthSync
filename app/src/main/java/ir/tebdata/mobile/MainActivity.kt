@@ -16,6 +16,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.os.LocaleListCompat
 import androidx.navigation.compose.rememberNavController
+import ir.tebdata.mobile.data.local.SecureConfigStore
 import ir.tebdata.mobile.ui.NavGraph
 import ir.tebdata.mobile.ui.Routes
 import ir.tebdata.mobile.ui.theme.HealthSyncTheme
@@ -30,9 +31,13 @@ class MainActivity : AppCompatActivity() {
     @Inject
     lateinit var sessionManager: SessionManager
 
+    @Inject
+    lateinit var configStore: SecureConfigStore
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Ensure Persian ("fa") is set as default locale if no per-app locale is selected
-        if (AppCompatDelegate.getApplicationLocales().isEmpty) {
+        if (!configStore.isLanguageInitialized) {
+            configStore.appLanguage = "fa"
+            configStore.isLanguageInitialized = true
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("fa"))
         }
 

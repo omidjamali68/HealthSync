@@ -197,7 +197,7 @@ fun AboutScreen(
                         icon = Icons.Default.Language,
                         contentDescription = "وب‌سایت",
                         onClick = {
-                            openUrl(context, "https://teb-data.ir")
+                            openUrl(context, "https://tebdata.ir")
                         }
                     )
                     SocialIconButton(

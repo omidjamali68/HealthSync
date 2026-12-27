@@ -71,6 +71,14 @@ class SecureConfigStore @Inject constructor(
         get() = prefs.getInt(KEY_MAX_FILE_SIZE_MB, 10)
         set(value) = prefs.edit().putInt(KEY_MAX_FILE_SIZE_MB, value.coerceAtLeast(0)).apply()
 
+    var appLanguage: String
+        get() = prefs.getString(KEY_APP_LANGUAGE, "fa") ?: "fa"
+        set(value) = prefs.edit().putString(KEY_APP_LANGUAGE, value).apply()
+
+    var isLanguageInitialized: Boolean
+        get() = prefs.getBoolean(KEY_LANG_INITIALIZED, false)
+        set(value) = prefs.edit().putBoolean(KEY_LANG_INITIALIZED, value).apply()
+
     fun isConfigured(): Boolean =
         baseUrl.isNotBlank() && authToken.isNotBlank() && deviceId.isNotBlank()
 
@@ -83,5 +91,7 @@ class SecureConfigStore @Inject constructor(
         const val KEY_ONBOARDED = "onboarded"
         const val KEY_LAST_SYNC = "last_sync_timestamp"
         const val KEY_MAX_FILE_SIZE_MB = "max_file_size_mb"
+        const val KEY_APP_LANGUAGE = "app_language"
+        const val KEY_LANG_INITIALIZED = "lang_initialized"
     }
 }

@@ -6,7 +6,7 @@ object SmsOtpParser {
      * Specially tailored for messages such as:
      * دستیار هوشمند سلامت طب دیتا
      * کد: 123456
-     * @https://teb-data.ir
+     * @https://tebdata.ir
      */
     fun extractOtpCode(message: String?): String? {
         if (message.isNullOrBlank()) return null

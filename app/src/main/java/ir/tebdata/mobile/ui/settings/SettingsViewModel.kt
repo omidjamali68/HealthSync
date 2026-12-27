@@ -43,7 +43,7 @@ class SettingsViewModel @Inject constructor(
             deviceId = config.deviceId,
             intervalMinutes = config.syncIntervalMinutes.toString(),
             maxFileSizeMb = config.maxFileSizeMb.toString(),
-            language = AppCompatDelegate.getApplicationLocales().toLanguageTags().let { if (it.isEmpty()) "fa" else it },
+            language = config.appLanguage,
             isAdmin = sessionManager.isAdmin(),
         )
     )
@@ -65,6 +65,8 @@ class SettingsViewModel @Inject constructor(
     fun setMaxFileSizeMb(v: String) { _state.value = _state.value.copy(maxFileSizeMb = v.filter(Char::isDigit), isSaved = false) }
     fun setLanguage(lang: String) {
         _state.value = _state.value.copy(language = lang)
+        config.appLanguage = lang
+        config.isLanguageInitialized = true
         val appLocale: LocaleListCompat = LocaleListCompat.forLanguageTags(lang)
         AppCompatDelegate.setApplicationLocales(appLocale)
     }
