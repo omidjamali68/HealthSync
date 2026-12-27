@@ -158,6 +158,16 @@
     <string name="nav_home">خانه</string>
     <string name="nav_health_record">پایش سلامت</string>
     <string name="nav_medical_record">پرونده پزشکی</string>
+    <string name="nav_sync">همگام‌سازی</string>
+
+    <!-- Quick Action Card Box Menu -->
+    <string name="quick_action_title">ایجاد رکورد جدید</string>
+    <string name="quick_action_subtitle">نوع رکوردی که می‌خواهید ثبت کنید را انتخاب کنید</string>
+    <string name="quick_action_health_record_title">درج پایش سلامت</string>
+    <string name="quick_action_health_record_desc">ثبت علائم حیاتی، فشار، قند خون و شاخص‌های سلامت</string>
+    <string name="quick_action_medical_record_title">درج پرونده پزشکی</string>
+    <string name="quick_action_medical_record_desc">ثبت سوابق بیماری، آزمایش‌ها، نسخه‌ها و مدارک پزشکی</string>
+    <string name="quick_action_submit_btn">ثبت جدید +</string>
 
     <!-- Medical Record Form Web Style -->
     <string name="add_medical_history_title">افزودن سابقه پزشکی جدید</string>

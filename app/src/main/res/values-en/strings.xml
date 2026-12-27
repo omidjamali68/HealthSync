@@ -158,6 +158,16 @@
     <string name="nav_home">Home</string>
     <string name="nav_health_record">Health Monitor</string>
     <string name="nav_medical_record">Medical Record</string>
+    <string name="nav_sync">Sync</string>
+
+    <!-- Quick Action Card Box Menu -->
+    <string name="quick_action_title">Create New Record</string>
+    <string name="quick_action_subtitle">Choose the type of record you want to add</string>
+    <string name="quick_action_health_record_title">Insert Health Record</string>
+    <string name="quick_action_health_record_desc">Record vitals, blood pressure, glucose, and health metrics</string>
+    <string name="quick_action_medical_record_title">Insert Medical Record</string>
+    <string name="quick_action_medical_record_desc">Record medical history, lab tests, prescriptions, and documents</string>
+    <string name="quick_action_submit_btn">New +</string>
 
     <!-- Medical Record Form Web Style -->
     <string name="add_medical_history_title">Add New Medical Record</string>

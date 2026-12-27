@@ -85,6 +85,7 @@ private fun getMetricIconAndColor(code: String, title: String): Pair<ImageVector
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HealthRecordScreen(
+    initialTab: Int? = null,
     onBack: () -> Unit,
     onNavigateToRoute: (String) -> Unit = {},
     vm: HealthRecordViewModel = hiltViewModel()
@@ -93,6 +94,12 @@ fun HealthRecordScreen(
     val isPersian = DateUtils.isPersianMode()
     val snackbarHostState = remember { SnackbarHostState() }
     var isInsightExpanded by remember { mutableStateOf(false) }
+
+    LaunchedEffect(initialTab) {
+        if (initialTab != null) {
+            vm.selectTab(initialTab)
+        }
+    }
 
     LaunchedEffect(s.message) {
         s.message?.let { msg ->

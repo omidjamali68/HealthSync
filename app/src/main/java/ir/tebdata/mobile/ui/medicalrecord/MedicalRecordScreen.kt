@@ -513,6 +513,7 @@ private fun FileInterpretationBottomSheet(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MedicalRecordScreen(
+    initialTab: Int? = null,
     onBack: () -> Unit,
     onNavigateToRoute: (String) -> Unit = {},
     vm: MedicalRecordViewModel = hiltViewModel()
@@ -528,6 +529,12 @@ fun MedicalRecordScreen(
     ) { uris ->
         if (uris.isNotEmpty()) {
             vm.addSelectedFiles(context, uris)
+        }
+    }
+
+    LaunchedEffect(initialTab) {
+        if (initialTab != null) {
+            vm.selectTab(initialTab)
         }
     }
 

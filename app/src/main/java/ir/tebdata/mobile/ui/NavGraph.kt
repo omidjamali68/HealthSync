@@ -2,8 +2,10 @@ package ir.tebdata.mobile.ui
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import ir.tebdata.mobile.ui.about.AboutScreen
 import ir.tebdata.mobile.ui.auth.AuthScreen
 import ir.tebdata.mobile.ui.dashboard.DashboardScreen
@@ -80,11 +82,12 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
                 onOpenProfile = { navController.navigate(Routes.PROFILE) },
                 onOpenHealthProfile = { navController.navigate(Routes.HEALTH_PROFILE) },
                 onNavigateToRoute = { targetRoute ->
-                    if (targetRoute != Routes.DASHBOARD) {
+                    val targetBase = targetRoute.substringBefore("?")
+                    if (targetBase != Routes.DASHBOARD || targetRoute.contains("?")) {
                         navController.navigate(targetRoute) {
                             popUpTo(Routes.DASHBOARD) { saveState = true }
                             launchSingleTop = true
-                            restoreState = true
+                            restoreState = !targetRoute.contains("?")
                         }
                     }
                 },
@@ -103,11 +106,12 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
                 onOpenProfile = { navController.navigate(Routes.PROFILE) },
                 onOpenHealthProfile = { navController.navigate(Routes.HEALTH_PROFILE) },
                 onNavigateToRoute = { targetRoute ->
-                    if (targetRoute != Routes.SYNC) {
+                    val targetBase = targetRoute.substringBefore("?")
+                    if (targetBase != Routes.SYNC || targetRoute.contains("?")) {
                         navController.navigate(targetRoute) {
                             popUpTo(Routes.DASHBOARD) { saveState = true }
                             launchSingleTop = true
-                            restoreState = true
+                            restoreState = !targetRoute.contains("?")
                         }
                     }
                 },
@@ -118,29 +122,47 @@ fun NavGraph(navController: NavHostController, startDestination: String = Routes
                 }
             )
         }
-        composable(Routes.HEALTH_RECORD) {
+        composable(
+            route = "${Routes.HEALTH_RECORD}?tab={tab}",
+            arguments = listOf(navArgument("tab") {
+                type = NavType.IntType
+                defaultValue = -1
+            })
+        ) { backStackEntry ->
+            val tabArg = backStackEntry.arguments?.getInt("tab")?.takeIf { it >= 0 }
             HealthRecordScreen(
+                initialTab = tabArg,
                 onBack = { navController.popBackStack() },
                 onNavigateToRoute = { targetRoute ->
-                    if (targetRoute != Routes.HEALTH_RECORD) {
+                    val targetBase = targetRoute.substringBefore("?")
+                    if (targetBase != Routes.HEALTH_RECORD || targetRoute.contains("?")) {
                         navController.navigate(targetRoute) {
                             popUpTo(Routes.DASHBOARD) { saveState = true }
                             launchSingleTop = true
-                            restoreState = true
+                            restoreState = !targetRoute.contains("?")
                         }
                     }
                 }
             )
         }
-        composable(Routes.MEDICAL_RECORD) {
+        composable(
+            route = "${Routes.MEDICAL_RECORD}?tab={tab}",
+            arguments = listOf(navArgument("tab") {
+                type = NavType.IntType
+                defaultValue = -1
+            })
+        ) { backStackEntry ->
+            val tabArg = backStackEntry.arguments?.getInt("tab")?.takeIf { it >= 0 }
             MedicalRecordScreen(
+                initialTab = tabArg,
                 onBack = { navController.popBackStack() },
                 onNavigateToRoute = { targetRoute ->
-                    if (targetRoute != Routes.MEDICAL_RECORD) {
+                    val targetBase = targetRoute.substringBefore("?")
+                    if (targetBase != Routes.MEDICAL_RECORD || targetRoute.contains("?")) {
                         navController.navigate(targetRoute) {
                             popUpTo(Routes.DASHBOARD) { saveState = true }
                             launchSingleTop = true
-                            restoreState = true
+                            restoreState = !targetRoute.contains("?")
                         }
                     }
                 }
