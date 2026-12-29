@@ -62,6 +62,20 @@ class MainActivity : AppCompatActivity() {
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background,
                     ) {
+                        val context = androidx.compose.ui.platform.LocalContext.current
+                        val versionViewModel: ir.tebdata.mobile.ui.version.AppVersionViewModel = androidx.hilt.navigation.compose.hiltViewModel()
+                        val versionState by versionViewModel.uiState.collectAsState()
+
+                        LaunchedEffect(Unit) {
+                            versionViewModel.checkVersion(context)
+                        }
+
+                        ir.tebdata.mobile.ui.version.AppVersionDialogHost(
+                            state = versionState,
+                            onDismiss = { versionViewModel.dismissDialog() },
+                            onRetry = { versionViewModel.retry(context) }
+                        )
+
                         val navController = rememberNavController()
 
                         LaunchedEffect(isLoggedIn) {

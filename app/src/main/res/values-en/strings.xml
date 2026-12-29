@@ -295,4 +295,22 @@
     <string name="disconnected">Disconnected</string>
     <string name="default_medical_record_title">Medical Record</string>
     <string name="check_for_updates">Check for Updates</string>
+
+    <!-- App Version Management -->
+    <string name="version_new_available_title">New TebData Version</string>
+    <string name="version_optional_update_message">A new version of TebData is available. You can update the app to use new features.</string>
+    <string name="version_download_button">Download New Version</string>
+    <string name="version_later_button">Later</string>
+    <string name="version_required_update_title">Required Update</string>
+    <string name="version_required_update_message">To continue using TebData, please install the new version of the app.</string>
+    <string name="version_migration_title">New TebData App Released</string>
+    <string name="version_migration_default_message">A new version of TebData is available. Please install the new version to continue.</string>
+    <string name="version_install_new_button">Install New Version</string>
+    <string name="version_label">New Version</string>
+    <string name="version_target_label">Target Version</string>
+    <string name="version_network_error_title">Version Check Error</string>
+    <string name="version_retry_button">Retry</string>
+    <string name="version_close_button">Close</string>
+    <string name="invalid_download_url">Invalid download link</string>
+    <string name="error_opening_browser">Error opening browser</string>
 </resources>

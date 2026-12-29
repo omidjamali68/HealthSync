@@ -11,6 +11,9 @@ object ApiConfig {
     // Ingest endpoint path
     const val DEFAULT_INGEST_PATH = "api/health-syncs"
 
+    // App Version Check endpoint
+    const val APP_VERSION_CHECK = "api/app-versions/check"
+
     // Auth endpoints (prefixed with the API path)
     const val AUTH_SEND_CODE = "api/auth/send-verification-code"
     const val AUTH_LOGIN = "api/auth/register-or-login"

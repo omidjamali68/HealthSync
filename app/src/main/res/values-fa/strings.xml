@@ -295,4 +295,22 @@
     <string name="disconnected">قطع</string>
     <string name="default_medical_record_title">سابقه پزشکی</string>
     <string name="check_for_updates">بررسی بروزرسانی</string>
+
+    <!-- App Version Management -->
+    <string name="version_new_available_title">نسخه جدید طب دیتا</string>
+    <string name="version_optional_update_message">نسخه جدیدی از طب دیتا منتشر شده است. برای استفاده از امکانات جدید می‌توانید اپلیکیشن را به‌روزرسانی کنید.</string>
+    <string name="version_download_button">دریافت نسخه جدید</string>
+    <string name="version_later_button">بعداً</string>
+    <string name="version_required_update_title">به‌روزرسانی ضروری</string>
+    <string name="version_required_update_message">برای ادامه استفاده از طب دیتا، لطفاً نسخه جدید اپلیکیشن را نصب کنید.</string>
+    <string name="version_migration_title">نسخه جدید طب دیتا منتشر شد</string>
+    <string name="version_migration_default_message">نسخه جدید طب دیتا منتشر شده است. برای ادامه استفاده، لطفاً نسخه جدید را نصب کنید.</string>
+    <string name="version_install_new_button">نصب نسخه جدید</string>
+    <string name="version_label">نسخه جدید</string>
+    <string name="version_target_label">نسخه جدید مقصد</string>
+    <string name="version_network_error_title">خطا در بررسی نسخه</string>
+    <string name="version_retry_button">تلاش مجدد</string>
+    <string name="version_close_button">بستن</string>
+    <string name="invalid_download_url">لینک دانلود معتبر نیست</string>
+    <string name="error_opening_browser">خطا در باز کردن مرورگر</string>
 </resources>

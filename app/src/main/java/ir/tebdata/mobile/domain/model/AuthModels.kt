@@ -33,12 +33,17 @@ data class SendCodeResponse(
 @Serializable
 data class ResponseDto<T>(
     @SerialName("isSuccess")
-    val isSuccess: Boolean,
+    val isSuccess: Boolean = false,
+    @SerialName("success")
+    val success: Boolean = false,
     @SerialName("message")
     val message: String? = null,
     @SerialName("data")
     val data: T? = null
-)
+) {
+    val isSuccessful: Boolean
+        get() = isSuccess || success
+}
 
 @Serializable
 data class CompleteUserInfoViewModel(

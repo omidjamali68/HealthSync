@@ -70,6 +70,9 @@ object AppModule {
     fun provideDashboardApi(retrofit: Retrofit): DashboardApi = retrofit.create(DashboardApi::class.java)
 
     @Provides @Singleton
+    fun provideAppVersionApi(retrofit: Retrofit): ir.tebdata.mobile.data.remote.AppVersionApi = retrofit.create(ir.tebdata.mobile.data.remote.AppVersionApi::class.java)
+
+    @Provides @Singleton
     fun provideDatabase(@ApplicationContext context: Context): AppDatabase =
         Room.databaseBuilder(context, AppDatabase::class.java, "healthsync.db")
             .fallbackToDestructiveMigration()
